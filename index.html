@@ -36,15 +36,25 @@
       padding: 24px 18px;
       text-align: center;
     }
-    .hero-img {
-      width: 100%;
-      max-width: 440px;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+    .hero-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 640px;
       margin: 0 auto 18px;
+    }
+    .hero-pair img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
       display: block;
-      box-shadow: 0 8px 24px rgba(154, 101, 40, 0.14);
+      box-shadow: 0 8px 20px rgba(154, 101, 40, 0.14);
+    }
+    @media (max-width: 560px) {
+      .hero-pair { gap: 8px; }
+      .hero-pair img { height: 205px; }
     }
     .badge {
       display: inline-block;
@@ -149,8 +159,11 @@
 <body>
   <main class="container">
     <header>
-      <img class="hero-img" src="file_00000000d7988210a7534f0a5fd3da15.png" alt="Nursel Güzellik Salonu — Nursel Çalışkan" />
-      <div class="badge">Akbez Mh. 26 nolu sokak no:3 Hassa / Hatay</div>
+      <div class="hero-pair">
+        <img src="file_00000000d7988210a7534f0a5fd3da15.png" alt="Nursel Güzellik Salonu — Nursel Çalışkan" />
+        <img src="IMG-20261226-WA0005.jpg" alt="Nursel Güzellik Salonu Görseli" />
+      </div>
+      <div class="badge">Akbez Mh., Hassa / Hatay</div>
       <h1>Nursel Güzellik Salonu</h1>
       <p class="owner">Nursel Çalışkan</p>
       <div class="actions">
