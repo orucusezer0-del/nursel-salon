@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nursel Güzellik Salonu | Hassa, Hatay</title>
+  <meta name="description" content="Nursel Güzellik Salonu - Akbez Mahallesi Sağlık Ocağı Yanı No:3, Hassa / Hatay. Manikür, pedikür, kalıcı makyaj, lazer epilasyon, iğneli lazer, nail art ve saç tasarımı.">
+  <meta name="keywords" content="Nursel Güzellik Salonu, Hassa güzellik salonu, Akbez güzellik salonu, Hatay lazer epilasyon, kalıcı makyaj, nail art, manikür, pedikür, saç tasarımı">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf7f4;
+      --surface: #ffffff;
+      --ink: #241b18;
+      --muted: #6b5b53;
+      --accent: #9c6b43;
+      --accent-dark: #7d5433;
+      --accent-soft: #f3eae2;
+      --border: #eadfd6;
+      --whatsapp: #1f8f54;
+      --whatsapp-dark: #177343;
+      --shadow: 0 10px 30px rgba(36, 27, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header / Navbar */
+    .topbar {
+      background: rgba(251, 247, 244, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 32px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Sections */
+    section {
+      padding: 24px 0;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(36, 27, 24, 0.03);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Appointment & Contact */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .info-item {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--accent-soft);
+    }
+
+    .info-item:last-of-type {
+      border-bottom: none;
+      margin-bottom: 16px;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .info-value a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .info-value a:hover {
+      color: var(--accent);
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 38px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">Nursel Güzellik Salonu</a>
+      <a href="https://wa.me/905317652271?text=Merhaba%2C%20Nursel%20G%C3%BCzellik%20Salonu%20i%C3%A7in%20randevu%20almak%20istiyorum." class="nav-cta" target="_blank" rel="noopener">Randevu Al</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <span class="badge">Hassa / Hatay • Her Gün 08:00 – 21:00</span>
+        <h1>Güzelliğinize Zarif Bir Dokunuş</h1>
+        <p>Hijyenik ortam, uzman uygulama ve kişiye özel bakım hizmetleriyle Akbez Mahallesi'nde hizmetinizdeyiz.</p>
+        <div class="btn-group">
+          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Nursel%20G%C3%BCzellik%20Salonu%20i%C3%A7in%20randevu%20almak%20istiyorum." class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp'tan Randevu Al</a>
+          <a href="tel:+905317652271" class="btn btn-outline">Hemen Ara</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler">
+      <h2 class="section-title">Hizmetlerimiz</h2>
+      <p class="section-subtitle">İhtiyacınıza özel profesyonel bakım ve güzellik uygulamaları</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Manikür</h3>
+          <p>Bakımlı ve sağlıklı eller için hijyenik, özenli tırnak ve el bakımı.</p>
+        </div>
+        <div class="service-card">
+          <h3>Pedikür</h3>
+          <p>Yumuşak, rahat ve bakımlı ayaklar için detaylı profesyonel pedikür.</p>
+        </div>
+        <div class="service-card">
+          <h3>Kalıcı Makyaj</h3>
+          <p>Yüz hatlarınıza uygun, doğal ve uzun süre kalıcı güzellik uygulamaları.</p>
+        </div>
+        <div class="service-card">
+          <h3>Lazer Epilasyon</h3>
+          <p>Pürüzsüz bir cilt için konforlu ve etkili epilasyon seansları.</p>
+        </div>
+        <div class="service-card">
+          <h3>İğneli Lazer</h3>
+          <p>İnatçı ve ince tüyler için hedefli, kalıcı çözüm sunan uygulama.</p>
+        </div>
+        <div class="service-card">
+          <h3>Nail Art</h3>
+          <p>Tarzınızı yansıtan modern, zarif ve yaratıcı tırnak tasarımları.</p>
+        </div>
+        <div class="service-card">
+          <h3>Saç Tasarımı</h3>
+          <p>Özel günler ve günlük kullanım için size yakışan saç şekillendirme ve tasarım.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <h2 class="section-title">Randevu & İletişim</h2>
+      <p class="section-subtitle">Formu doldurun, bilgileriniz doğrudan WhatsApp üzerinden bize iletilsin</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>İletişim Bilgileri</h3>
+          <div class="info-item">
+            <div class="info-label">Telefon / WhatsApp</div>
+            <div class="info-value"><a href="tel:+905317652271">+90 531 765 22 71</a></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Adres</div>
+            <div class="info-value">Akbez Mahallesi Sağlık Ocağı Yanı No:3, Hassa / Hatay</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Çalışma Saatleri</div>
+            <div class="info-value">Her gün sabah 08:00 – akşam 21:00</div>
+          </div>
+          <a class="btn btn-outline" style="width: 100%;" href="https://www.google.com/maps/search/?api=1&query=Akbez+Mahallesi+Sa%C4%9Fl%C4%B1k+Oca%C4%9F%C4%B1+Yan%C4%B1+No+3+Hassa+Hatay" target="_blank" rel="noopener">Haritada Yol Tarifi Al</a>
+        </div>
+
+        <div class="panel">
+          <h3>Hızlı Randevu Talebi</h3>
+          <form id="bookingForm">
+            <div class="form-group">
+              <label for="name">Adınız Soyadınız</label>
+              <input type="text" id="name" placeholder="Örn: Ayşe Yılmaz" required>
+            </div>
+            <div class="form-group">
+              <label for="service">İstediğiniz Hizmet</label>
+              <select id="service" required>
+                <option value="Manikür">Manikür</option>
+                <option value="Pedikür">Pedikür</option>
+                <option value="Kalıcı Makyaj">Kalıcı Makyaj</option>
+                <option value="Lazer Epilasyon">Lazer Epilasyon</option>
+                <option value="İğneli Lazer">İğneli Lazer</option>
+                <option value="Nail Art">Nail Art</option>
+                <option value="Saç Tasarımı">Saç Tasarımı</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="note">Tercih Ettiğiniz Gün / Saat (İsteğe bağlı)</label>
+              <input type="text" id="note" placeholder="Örn: Cumartesi 14:00">
+            </div>
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%;">WhatsApp ile Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Nursel Güzellik Salonu — Akbez, Hassa / Hatay</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var service = document.getElementById('service').value;
+      var note = document.getElementById('note').value.trim();
+      var message = "Merhaba, ben " + name + ". Nursel Güzellik Salonu için " + service + " randevusu almak istiyorum.";
+      if (note) {
+        message += " Tercih ettiğim zaman: " + note + ".";
+      }
+      var url = "https://wa.me/905317652271?text=" + encodeURIComponent(message);
+      window.open(url, '_blank');
+    });
+  </script>
+</body>
+</html>
