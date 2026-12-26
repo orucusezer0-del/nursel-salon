@@ -70,6 +70,12 @@
       font-size: 15px;
     }
     .btn-wa { background: var(--wa); color: #fff; }
+    .btn-ig {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(220, 39, 67, 0.22);
+    }
     .btn-outline { border: 1px solid var(--border); color: var(--text); background: #fff; }
     section { margin-top: 32px; }
     h2 { font-size: 22px; margin-bottom: 14px; }
@@ -115,6 +121,13 @@
       font-size: 15px;
     }
     .info-box a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
+    .ig-link {
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      font-weight: 700;
+    }
     .sticky-wa {
       position: fixed;
       left: 0; right: 0; bottom: 0;
@@ -154,13 +167,13 @@
 <body>
   <main class="container">
     <header>
-      <img class="hero-img" src="file_00000000937c9210a5bf585.png" alt="Nursel Güzellik Salonu — Nursel Çalışkan" />
+      <img class="hero-img" src="       " alt="Nursel Güzellik Salonu — Nursel Çalışkan" />
       <div class="badge">Akbez Mh., Hassa / Hatay</div>
       <h1>Nursel Güzellik Salonu</h1>
       <p class="owner">Nursel Çalışkan</p>
       <div class="actions">
         <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20Nursel%20G%C3%BCzellik%20Salonu%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu (0531 765 22 71)</a>
-        <a class="btn btn-outline" href="https://www.instagram.com/nursel7042/" target="_blank" rel="noopener">Instagram (@nursel7042)</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/nursel7042/" target="_blank" rel="noopener">Instagram (@nursel7042)</a>
         <a class="btn btn-outline" href="#hizmetler">Hizmetleri İncele</a>
         <a class="btn btn-outline" href="kampanyalar.html">Kampanyalar &amp; Bilgi</a>
       </div>
@@ -252,7 +265,7 @@
         <div><strong>İşletme Sahibi:</strong> Nursel Çalışkan</div>
         <div><strong>Adres:</strong> Akbez Mh., Hassa / Hatay</div>
         <div><strong>WhatsApp:</strong> +90 531 765 22 71</div>
-        <div><strong>Instagram:</strong> <a href="https://www.instagram.com/nursel7042/" target="_blank" rel="noopener">@nursel7042</a></div>
+        <div><strong>Instagram:</strong> <a class="ig-link" href="https://www.instagram.com/nursel7042/" target="_blank" rel="noopener">@nursel7042</a></div>
       </div>
     </section>
   </main>
