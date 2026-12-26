@@ -28,7 +28,7 @@
       line-height: 1.55;
       padding-bottom: 84px;
     }
-    .container { max-width: 920px; margin: 0 auto; padding: 24px 18px; }
+    .container { max-width: 920px; margin: 0 auto; padding: 24px 18px; position: relative; z-index: 2; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -275,19 +275,21 @@
       resize();
       window.addEventListener("resize", resize);
 
-      const colors = ["#f6d38a", "#e6b85c", "#fff7e2", "#d49b35"];
-      const count = w < 600 ? 28 : 48;
+      const colors = ["#ffcf5c", "#f5b027", "#fffdf5", "#e08e1b"];
+      const count = w < 600 ? 46 : 78;
       const stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
-        y: Math.random() * h + h * 0.2,
-        r: 1.2 + Math.random() * 2.6,
-        vy: 0.45 + Math.random() * 1.15,
-        vx: (Math.random() - 0.5) * 0.45,
+        y: Math.random() * h + h * 0.15,
+        r: 2.3 + Math.random() * 4.2,
+        vy: 0.55 + Math.random() * 1.35,
+        vx: (Math.random() - 0.5) * 0.65,
         phase: Math.random() * Math.PI * 2,
-        twinkle: 0.02 + Math.random() * 0.03,
+        twinkle: 0.03 + Math.random() * 0.04,
         color: colors[Math.floor(Math.random() * colors.length)],
+        glow: "#ffd56b",
         rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.025
+        vrot: (Math.random() - 0.5) * 0.035,
+        points: Math.random() < 0.65 ? 4 : 5
       }));
 
       function drawStar(s, alpha) {
@@ -296,10 +298,12 @@
         ctx.rotate(s.rot);
         ctx.globalAlpha = alpha;
         ctx.fillStyle = s.color;
+        ctx.shadowColor = s.glow;
+        ctx.shadowBlur = 12;
         ctx.beginPath();
-        const spikes = 4;
+        const spikes = s.points;
         for (let i = 0; i < spikes * 2; i++) {
-          const rad = i % 2 === 0 ? s.r * 2.1 : s.r * 0.65;
+          const rad = i % 2 === 0 ? s.r * 2.25 : s.r * 0.58;
           const angle = (i * Math.PI) / spikes;
           if (i === 0) ctx.moveTo(Math.cos(angle) * rad, Math.sin(angle) * rad);
           else ctx.lineTo(Math.cos(angle) * rad, Math.sin(angle) * rad);
@@ -314,23 +318,23 @@
       function frame(now) {
         const elapsed = now - start;
         ctx.clearRect(0, 0, w, h);
-        const fade = elapsed < 6500 ? 1 : Math.max(0, 1 - (elapsed - 6500) / 2500);
+        const fade = elapsed < 7500 ? 1 : Math.max(0, 1 - (elapsed - 7500) / 2500);
 
         for (const s of stars) {
           s.y -= s.vy;
-          s.x += s.vx + Math.sin(elapsed * 0.0015 + s.phase) * 0.25;
+          s.x += s.vx + Math.sin(elapsed * 0.0018 + s.phase) * 0.35;
           s.rot += s.vrot;
           s.phase += s.twinkle;
 
-          if (s.y < -20) {
-            s.y = h + 20;
+          if (s.y < -28) {
+            s.y = h + 28;
             s.x = Math.random() * w;
           }
-          if (s.x < -20) s.x = w + 20;
-          if (s.x > w + 20) s.x = -20;
+          if (s.x < -28) s.x = w + 28;
+          if (s.x > w + 28) s.x = -28;
 
-          const alpha = (0.35 + 0.65 * Math.abs(Math.sin(s.phase))) * fade;
-          if (alpha > 0.02) drawStar(s, alpha);
+          const alpha = (0.62 + 0.38 * Math.abs(Math.sin(s.phase))) * fade;
+          if (alpha > 0.03) drawStar(s, alpha);
         }
 
         if (fade > 0.01) {
@@ -341,6 +345,61 @@
         }
       }
       rafId = requestAnimationFrame(frame);
+    })();
+  </script>
+
+  <audio id="intro-music" src="muzik.mp3" preload="auto"></audio>
+  <script>
+    (function () {
+      const audio = document.getElementById("intro-music");
+      if (!audio) return;
+
+      const MAX_SECONDS = 10;
+      const DURATION_MS = MAX_SECONDS * 1000;
+      let started = false;
+      let stopTimer = null;
+      let fadeTimer = null;
+
+      function stopWithFade() {
+        clearTimeout(stopTimer);
+        clearInterval(fadeTimer);
+        fadeTimer = setInterval(() => {
+          if (audio.volume > 0.06) {
+            audio.volume = Math.max(0, audio.volume - 0.06);
+          } else {
+            clearInterval(fadeTimer);
+            audio.pause();
+            audio.currentTime = 0;
+            audio.volume = 0.65;
+          }
+        }, 60);
+      }
+
+      audio.addEventListener("timeupdate", () => {
+        if (started && audio.currentTime >= MAX_SECONDS) {
+          stopWithFade();
+        }
+      });
+
+      function tryPlay() {
+        if (started) return;
+        audio.volume = 0.65;
+        audio.currentTime = 0;
+        audio.play().then(() => {
+          started = true;
+          cleanupListeners();
+          stopTimer = setTimeout(stopWithFade, DURATION_MS);
+        }).catch(() => {});
+      }
+
+      function cleanupListeners() {
+        document.removeEventListener("pointerdown", tryPlay);
+        document.removeEventListener("keydown", tryPlay);
+      }
+
+      window.addEventListener("load", tryPlay);
+      document.addEventListener("pointerdown", tryPlay, { passive: true });
+      document.addEventListener("keydown", tryPlay);
     })();
   </script>
 </body>
