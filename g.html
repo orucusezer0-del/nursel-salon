@@ -22,21 +22,21 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding: 24px 20px 48px;
+      padding: 24px 20px 56px;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; }
+    .wrap { max-width: 1380px; margin: 0 auto; }
     .top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       background: linear-gradient(135deg, #fffdf9 0%, #f7ebd9 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px 24px;
       box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .top h1 { font-size: clamp(22px, 2.8vw, 32px); }
     .top p { color: var(--muted); font-size: 14px; margin-top: 4px; }
@@ -53,34 +53,52 @@
       font-size: 14px;
       cursor: pointer;
     }
-    .btn-dark { background: #2a1d14; color: #fdf8f0; }
+    .btn-dark { background: #744918; color: #fdf8f0; }
     .btn-wa { background: var(--wa); color: #fff; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 18px;
     }
     .box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
     }
-    .box img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
+    .thumb-wrap {
+      position: relative;
       border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
       background: #f7ebd9;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
-    .box h2 { font-size: 17px; margin-top: 10px; }
-    .box p { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+    .thumb-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 12px 10px;
+      background: linear-gradient(to top, rgba(25, 17, 11, 0.84), rgba(25, 17, 11, 0));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .box h2 { font-size: 16.5px; margin-top: 10px; }
     .box-btn {
       width: 100%;
       background: var(--wa);
@@ -102,8 +120,8 @@
         <p>Nursel Güzellik Salonu • Akbez Mh., Hassa / Hatay</p>
       </div>
       <div class="actions">
-        <a class="btn btn-dark" href="index.html">Ana Sayfaya Dön</a>
-        <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20%C4%B0%C5%9Flem%20galerisindeki%20uygulamalar%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu</a>
+        <a class="btn btn-dark" href="index.html">Ana Sayfa</a>
+        <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20Nursel%20G%C3%BCzellik%20Salonu%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu</a>
       </div>
     </header>
 
@@ -113,28 +131,36 @@
   <script>
     const WHATSAPP_PHONE = "905317652271";
     const ITEMS = [
-      { title: "Logo ve Kurumsal Sunum", img: "file_00000000937c9210a5bf5853bcf1a39c.png", note: "Salon kimliği ve bakım sunumu" },
-      { title: "Cilt Bakımı Uygulamaları", img: "galeri-1.jpg", note: "Gözenek arındırma ve nem desteği" },
-      { title: "Kaş Laminasyon & Kirpik Lifting", img: "galeri-2.jpg", note: "Doğal form ve belirgin bakış" },
-      { title: "Kalıcı Dudak Renklendirme", img: "galeri-3.jpg", note: "Doğal tonlarda uygulama" },
-      { title: "Protez Tırnak & Bakım", img: "galeri-4.jpg", note: "Estetik ve dayanıklı görünüm" },
-      { title: "Saç & Bölgesel Bakım", img: "galeri-5.jpg", note: "Kişiye özel uygulama akışı" }
+      { title: "Lazer Epilasyon", img: "1798347580937.jpg" },
+      { title: "İğneli Epilasyon", img: "1798347583791.jpg" },
+      { title: "Kirpik Lifting", img: "1798347585810.jpg" },
+      { title: "Protez Tırnak", img: "1798347587829.jpg" },
+      { title: "Kalıcı Dudak Renklendirme", img: "1798347589882.jpg" },
+      { title: "Analizli Cilt Bakımı", img: "1798347592068.jpg" },
+      { title: "Altın Oran Kaş Tasarımı", img: "1798347594599.jpg" },
+      { title: "Brezilya Fönü", img: "1798347596761.jpg" },
+      { title: "Keratin Bakımı", img: "1798347598173.jpg" },
+      { title: "Saç Botoksu", img: "1798347601184.jpg" },
+      { title: "Kaş ve Bıyık", img: "1798347603206.jpg" },
+      { title: "Bölgesel İncelme", img: "1798347605137.jpg" }
     ];
 
     const grid = document.getElementById("galleryGrid");
     grid.innerHTML = ITEMS.map(item => `
       <article class="box">
         <div>
-          <img src="${item.img}" alt="${item.title}" onerror="this.src='file_00000000937c9210a5bf5853bcf1a39c.png';" />
+          <div class="thumb-wrap">
+            <img src="${item.img}" alt="${item.title}" onerror="this.src='file_00000000937c9210a5bf5853bcf1a39c.png';" />
+            <div class="thumb-label">${item.title}</div>
+          </div>
           <h2>${item.title}</h2>
-          <p>${item.note}</p>
         </div>
-        <button class="box-btn" type="button" onclick="askGallery('${item.title.replace(/'/g, "\'")}')">Randevu &amp; Bilgi Al</button>
+        <button class="box-btn" type="button" onclick="askGallery('${item.title.replace(/'/g, "\'")}')">Randevu Al</button>
       </article>
     `).join("");
 
     function askGallery(title) {
-      const msg = `Merhaba Nursel Güzellik Salonu, işlem galerisindeki "${title}" uygulaması için randevu ve bilgi almak istiyorum.`;
+      const msg = `Merhaba Nursel Güzellik Salonu, "${title}" uygulaması için randevu almak istiyorum.`;
       window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
   </script>
