@@ -3,12 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nursel Güzellik Salonu | Nursel Çalışkan</title>
-  <meta name="description" content="Nursel Güzellik Salonu — Lazer epilasyon, iğneli epilasyon, kirpik lifting, protez tırnak, kalıcı dudak renklendirme, analizli cilt bakımı, altın oran kaş tasarımı ve saç bakımı. Akbez Mh., Hassa / Hatay." />
-  <meta property="og:title" content="Nursel Güzellik Salonu — Nursel Çalışkan" />
-  <meta property="og:description" content="WhatsApp üzerinden hızlı randevu: +90 531 765 22 71 • Akbez Mh., Hassa / Hatay" />
-  <meta property="og:image" content="https://orucusezer0-del.github.io/nursel-salon/file_00000000937c9210a5bf5853bcf1a39c.png" />
-  <meta property="og:type" content="website" />
+  <title>Nursel Güzellik Salonu | Akbez, Hassa / Hatay</title>
   <style>
     :root {
       --bg: #fdf8f0;
@@ -19,641 +14,472 @@
       --accent-dark: #744918;
       --wa: #1fa855;
       --border: #eadbc6;
+      --shadow: 0 10px 28px rgba(42, 29, 20, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 92px;
+      padding-bottom: 110px;
     }
     .container {
       width: 100%;
       max-width: 1440px;
       margin: 0 auto;
-      padding: 28px 32px;
-      position: relative;
-      z-index: 2;
+      padding: 24px 20px;
     }
     header {
-      background: var(--card);
+      background: linear-gradient(135deg, #fffdf9 0%, #f7ebd9 100%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 36px 32px;
-      text-align: center;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 24px;
+      align-items: center;
     }
-    .hero-img {
+    .logo-box {
+      width: 140px;
+      height: 140px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: #fff;
+      margin: 0 auto;
+    }
+    .logo-box img {
       width: 100%;
-      max-width: 720px;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin: 0 auto 22px;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      box-shadow: 0 8px 24px rgba(154, 101, 40, 0.14);
     }
     .badge {
       display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      background: #efe0c8;
       color: var(--accent-dark);
-      background: #f9eedc;
-      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
-      font-weight: 700;
     }
-    h1 { font-size: clamp(30px, 3.6vw, 46px); margin-bottom: 6px; }
-    .owner { color: var(--accent); font-weight: 600; margin-bottom: 18px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    h1 { font-size: clamp(26px, 3.2vw, 40px); margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 15px;
-      transition: transform 0.12s ease;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-gallery { background: #2a1d14; color: #fdf8f0; }
     .btn-wa { background: var(--wa); color: #fff; }
-    .btn-ig {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(220, 39, 67, 0.22);
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .btn-services {
-      background: linear-gradient(135deg, #c98a38 0%, #9a6528 100%);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(154, 101, 40, 0.24);
-    }
-    .btn-campaigns {
-      background: linear-gradient(135deg, #b85d79 0%, #7d3c52 100%);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(125, 60, 82, 0.22);
-    }
-    .btn-prices {
-      background: linear-gradient(135deg, #2b6cb0 0%, #1e4e8c 100%);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(30, 78, 140, 0.22);
-    }
-    .btn-outline { border: 1px solid var(--border); color: var(--text); background: #fff; }
-    .btn-add { background: var(--accent); color: #fff; width: 100%; padding: 10px 14px; font-size: 14px; }
-    .btn-remove { background: #fff2f2; color: #a62626; border: 1px solid #f2c8c8; padding: 6px 10px; font-size: 13px; }
-    section { margin-top: 34px; }
-    h2 { font-size: 23px; margin-bottom: 14px; }
-    .grid {
+
+    .media-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
     }
-    .card {
+    .media-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .media-card h2 { font-size: 17px; margin-bottom: 10px; }
+    video, audio { width: 100%; border-radius: 12px; display: block; }
+
+    .section-head {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .card h3 { font-size: 17px; }
-    .note { color: var(--muted); font-size: 13px; }
-    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .price { font-size: 20px; font-weight: 800; color: var(--accent-dark); }
-    .card-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .card a.wa-link {
-      color: var(--accent-dark);
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-    }
-    .shop-layout {
+    .section-head h2 { font-size: clamp(22px, 2.5vw, 30px); }
+    .section-head p { color: var(--muted); font-size: 14px; }
+
+    .services-grid {
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(340px, 1.15fr);
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
     }
-    .cart-panel {
+    .service-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
-      position: sticky;
-      top: 20px;
-    }
-    .cart-header {
+      padding: 18px;
+      box-shadow: var(--shadow);
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .service-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .service-price { font-size: 19px; font-weight: 800; color: var(--accent-dark); }
+    .service-note { font-size: 13px; color: var(--muted); }
+    .add-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 24px rgba(42, 29, 20, 0.12);
+      z-index: 40;
+    }
+    .cart-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      gap: 12px;
+    }
+    .cart-summary strong { font-size: 16px; }
+    .cart-summary span { color: var(--muted); font-size: 13px; margin-left: 8px; }
+    .cart-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 16, 10, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 14px;
     }
-    .cart-list { display: grid; gap: 10px; max-height: 380px; overflow-y: auto; }
-    .cart-item {
-      border: 1px solid var(--border);
-      background: #fdfaf5;
-      border-radius: 12px;
-      padding: 12px;
-      display: grid;
-      gap: 8px;
+    .close-btn {
+      background: #f3e8d8;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
     }
-    .cart-item-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 14px; }
-    .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0e5d6;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: #fdf8f0;
       font-weight: 700;
       cursor: pointer;
     }
-    .cart-empty { color: var(--muted); font-size: 14px; padding: 14px 0; text-align: center; }
-    .cart-footer {
-      border-top: 1px solid var(--border);
-      margin-top: 14px;
-      padding-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
-    .total-line { display: flex; justify-content: space-between; font-size: 19px; font-weight: 800; }
-    .helper-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .helper-row .btn { flex: 1; font-size: 13px; padding: 10px 12px; }
-    details {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 10px;
-    }
-    summary { cursor: pointer; font-weight: 600; }
-    details p { margin-top: 8px; color: var(--muted); font-size: 14px; }
-    .info-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      display: grid;
-      gap: 8px;
-      font-size: 15px;
-    }
-    .info-box a { color: var(--accent-dark); font-weight: 600; text-decoration: none; }
-    .ig-link {
-      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent !important;
-      font-weight: 700;
-    }
-    .sticky-wa {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,0.96);
-      border-top: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      justify-content: center;
-      backdrop-filter: blur(6px);
-      z-index: 10;
-    }
-    .sticky-wa a {
-      width: 100%;
-      max-width: 1440px;
-      text-align: center;
-      background: var(--wa);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: 700;
-    }
-    #starfield {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 5;
-    }
-    @media (max-width: 1180px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 960px) {
-      .shop-layout { grid-template-columns: 1fr; }
-      .cart-panel { position: static; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .container { padding: 18px 14px; }
-      header { padding: 22px 16px; }
-      .grid { grid-template-columns: 1fr; }
+    .modal-footer { margin-top: 16px; display: grid; gap: 10px; }
+
+    @media (max-width: 680px) {
+      header { grid-template-columns: 1fr; text-align: center; }
+      .actions { justify-content: center; }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <header>
-      <img class="hero-img" src="file_00000000937c9210a5bf5853bcf1a39c.png" alt="Nursel Güzellik Salonu — Nursel Çalışkan" />
-      <div class="badge">Akbez Mh., Hassa / Hatay</div>
-      <h1>Nursel Güzellik Salonu</h1>
-      <p class="owner">Nursel Çalışkan</p>
-      <div class="actions">
-        <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20Nursel%20G%C3%BCzellik%20Salonu%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu (0531 765 22 71)</a>
-        <a class="btn btn-ig" href="https://www.instagram.com/nursel7042/" target="_blank" rel="noopener">Instagram (@nursel7042)</a>
-        <a class="btn btn-services" href="#hizmetler">Hizmetleri İncele</a>
-        <a class="btn btn-prices" href="#sepet">Fiyatlar &amp; Sepet</a>
-        <a class="btn btn-campaigns" href="kampanyalar.html">Kampanyalar &amp; Bilgi</a>
+      <div class="logo-box">
+        <img src="file_00000000937c9210a5bf5853bcf1a39c.png" alt="Nursel Güzellik Salonu Logosu" />
+      </div>
+      <div>
+        <span class="badge">Akbez Mh., Hassa / Hatay • @nursel7042</span>
+        <h1>Nursel Güzellik Salonu</h1>
+        <p class="subtitle">
+          Sabit fiyatlı profesyonel bakım ve uygulama paketleri. Hizmetlerini sepete ekle, toplam tutarı gör ve WhatsApp üzerinden anında randevu oluştur.
+        </p>
+        <div class="actions">
+          <a class="btn btn-gallery" href="galeri.html">İşlem Galerisi</a>
+          <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20Nursel%20G%C3%BCzellik%20Salonu%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/nursel7042" target="_blank" rel="noopener">Instagram</a>
+        </div>
       </div>
     </header>
 
-    <section id="tanitim-filmi">
-      <h2>Tanıtım Filmi</h2>
-      <div class="info-box">
-        <video controls playsinline preload="metadata" poster="file_00000000937c9210a5bf5853bcf1a39c.png" style="width:100%; max-height:620px; object-fit:cover; border-radius:12px; display:block;">
-          <source src="x.mp4" type="video/mp4" />
-          Tarayıcınız video oynatmayı desteklemiyor.
-        </video>
+    <section class="media-strip">
+      <div class="media-card">
+        <h2>Tanıtım Videosu</h2>
+        <video src="x.mp4" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="media-card">
+        <h2>Salon Ambiyans Müziği</h2>
+        <audio src="Muzik.mp3" controls preload="metadata"></audio>
       </div>
     </section>
 
-    <section id="hizmetler">
-      <h2>Hizmetler, Sabit Fiyatlar ve Sepet</h2>
-      <div class="shop-layout">
-        <div class="grid" id="services-grid"></div>
-
-        <aside class="cart-panel" id="sepet" aria-label="Randevu Sepeti">
-          <div class="cart-header">
-            <h2>Sepetim</h2>
-            <span class="note" id="cart-count">0 işlem</span>
-          </div>
-          <div class="cart-list" id="cart-list"></div>
-          <div class="cart-footer">
-            <div class="total-line">
-              <span>Toplam</span>
-              <span id="cart-total">0 TL</span>
-            </div>
-            <a class="btn btn-wa" id="wa-checkout" href="https://wa.me/905317652271" target="_blank" rel="noopener">
-              Sepeti Onayla (WhatsApp)
-            </a>
-            <div class="helper-row">
-              <button class="btn btn-outline" type="button" id="clear-cart">Sepeti Temizle</button>
-            </div>
-          </div>
-        </aside>
+    <section>
+      <div class="section-head">
+        <h2>Hizmetler ve Fiyatlar</h2>
+        <p>Kaş/Bıyık: 300 TL • Kirpik: 1.000 TL • Diğer tüm işlemler: 2.000 TL</p>
       </div>
-    </section>
-
-    <section id="sss">
-      <h2>Sık Sorulan Sorular</h2>
-      <details>
-        <summary>Randevuyu nasıl oluşturabilirim?</summary>
-        <p>Sepete işlem ekleyip <strong>Sepeti Onayla (WhatsApp)</strong> butonuna basarak seçili işlemler ve toplam tutar ile 0531 765 22 71 hattına mesaj gönderebilirsin.</p>
-      </details>
-      <details>
-        <summary>Salon nerede bulunuyor?</summary>
-        <p>Akbez Mahallesi, Hassa / Hatay bölgesinde hizmet veriyoruz.</p>
-      </details>
-      <details>
-        <summary>Randevu saatimi değiştirmem gerekirse ne yapmalıyım?</summary>
-        <p>Müsaitlik durumuna göre yeniden planlama için WhatsApp üzerinden önceden haber vermen yeterlidir.</p>
-      </details>
-    </section>
-
-    <section id="iletisim">
-      <h2>İletişim ve Konum</h2>
-      <div class="info-box">
-        <div><strong>İşletme Sahibi:</strong> Nursel Çalışkan</div>
-        <div><strong>Adres:</strong> Akbez Mh., Hassa / Hatay</div>
-        <div><strong>WhatsApp:</strong> +90 531 765 22 71</div>
-        <div><strong>Instagram:</strong> <a class="ig-link" href="https://www.instagram.com/nursel7042/" target="_blank" rel="noopener">@nursel7042</a></div>
-      </div>
+      <div class="services-grid" id="servicesGrid"></div>
     </section>
   </main>
 
-  <div class="sticky-wa">
-    <a id="sticky-wa-link" href="https://wa.me/905317652271?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Hızlı Randevu Al</a>
+  <div class="cart-bar">
+    <div class="cart-bar-inner">
+      <div class="cart-summary">
+        <strong id="cartTotalText">Sepet: 0 TL</strong>
+        <span id="cartCountText">(0 işlem)</span>
+      </div>
+      <div class="cart-actions">
+        <button class="btn btn-outline" type="button" id="openCartBtn">Sepeti Gör</button>
+        <button class="btn btn-wa" type="button" id="checkoutWaBtn">Sepeti Onayla (WhatsApp)</button>
+      </div>
+    </div>
   </div>
 
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <script>
-    (function () {
-      const canvas = document.getElementById("starfield");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) return;
-
-      let w = 0, h = 0, dpr = 1;
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize();
-      window.addEventListener("resize", resize);
-
-      const colors = ["#ffcf5c", "#f5b027", "#fffdf5", "#e08e1b"];
-      const count = w < 600 ? 46 : 78;
-      const stars = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h + h * 0.15,
-        r: 2.3 + Math.random() * 4.2,
-        vy: 0.55 + Math.random() * 1.35,
-        vx: (Math.random() - 0.5) * 0.65,
-        phase: Math.random() * Math.PI * 2,
-        twinkle: 0.03 + Math.random() * 0.04,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        glow: "#ffd56b",
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.035,
-        points: Math.random() < 0.65 ? 4 : 5
-      }));
-
-      function drawStar(s, alpha) {
-        ctx.save();
-        ctx.translate(s.x, s.y);
-        ctx.rotate(s.rot);
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = s.color;
-        ctx.shadowColor = s.glow;
-        ctx.shadowBlur = 12;
-        ctx.beginPath();
-        const spikes = s.points;
-        for (let i = 0; i < spikes * 2; i++) {
-          const rad = i % 2 === 0 ? s.r * 2.25 : s.r * 0.58;
-          const angle = (i * Math.PI) / spikes;
-          if (i === 0) ctx.moveTo(Math.cos(angle) * rad, Math.sin(angle) * rad);
-          else ctx.lineTo(Math.cos(angle) * rad, Math.sin(angle) * rad);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      const start = performance.now();
-      let rafId;
-      function frame(now) {
-        const elapsed = now - start;
-        ctx.clearRect(0, 0, w, h);
-        const fade = elapsed < 7500 ? 1 : Math.max(0, 1 - (elapsed - 7500) / 2500);
-
-        for (const s of stars) {
-          s.y -= s.vy;
-          s.x += s.vx + Math.sin(elapsed * 0.0018 + s.phase) * 0.35;
-          s.rot += s.vrot;
-          s.phase += s.twinkle;
-
-          if (s.y < -28) {
-            s.y = h + 28;
-            s.x = Math.random() * w;
-          }
-          if (s.x < -28) s.x = w + 28;
-          if (s.x > w + 28) s.x = -28;
-
-          const alpha = (0.62 + 0.38 * Math.abs(Math.sin(s.phase))) * fade;
-          if (alpha > 0.03) drawStar(s, alpha);
-        }
-
-        if (fade > 0.01) {
-          rafId = requestAnimationFrame(frame);
-        } else {
-          ctx.clearRect(0, 0, w, h);
-          cancelAnimationFrame(rafId);
-        }
-      }
-      rafId = requestAnimationFrame(frame);
-    })();
-  </script>
-
-  <audio id="intro-music" src="Muzik.mp3" preload="auto"></audio>
-  <script>
-    (function () {
-      const audio = document.getElementById("intro-music");
-      if (!audio) return;
-
-      const MAX_SECONDS = 10;
-      const DURATION_MS = MAX_SECONDS * 1000;
-      let started = false;
-      let stopTimer = null;
-      let fadeTimer = null;
-
-      function stopWithFade() {
-        clearTimeout(stopTimer);
-        clearInterval(fadeTimer);
-        fadeTimer = setInterval(() => {
-          if (audio.volume > 0.06) {
-            audio.volume = Math.max(0, audio.volume - 0.06);
-          } else {
-            clearInterval(fadeTimer);
-            audio.pause();
-            audio.currentTime = 0;
-            audio.volume = 0.65;
-          }
-        }, 60);
-      }
-
-      audio.addEventListener("timeupdate", () => {
-        if (started && audio.currentTime >= MAX_SECONDS) {
-          stopWithFade();
-        }
-      });
-
-      function tryPlay() {
-        if (started) return;
-        audio.volume = 0.65;
-        audio.currentTime = 0;
-        audio.play().then(() => {
-          started = true;
-          cleanupListeners();
-          stopTimer = setTimeout(stopWithFade, DURATION_MS);
-        }).catch(() => {});
-      }
-
-      function cleanupListeners() {
-        document.removeEventListener("pointerdown", tryPlay);
-        document.removeEventListener("keydown", tryPlay);
-      }
-
-      window.addEventListener("load", tryPlay);
-      document.addEventListener("pointerdown", tryPlay, { passive: true });
-      document.addEventListener("keydown", tryPlay);
-    })();
-  </script>
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Seçilen İşlemler</h3>
+        <button class="close-btn" type="button" id="closeCartBtn" aria-label="Kapat">×</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div class="modal-footer">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;">
+          <span>Genel Toplam</span>
+          <span id="modalTotalText">0 TL</span>
+        </div>
+        <button class="btn btn-wa" type="button" id="modalCheckoutWaBtn">WhatsApp ile Randevu Gönder</button>
+        <button class="btn btn-outline" type="button" id="clearCartBtn">Sepeti Temizle</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    (function () {
-      const STORAGE_CART_KEY = "nursel_salon_cart_v2";
-      const WA_PHONE = "905317652271";
+    const WHATSAPP_PHONE = "905317652271";
+    const STORAGE_KEY = "nursel_salon_cart_v1";
 
-      const SERVICES = [
-        { id: "lazer", name: "Lazer Epilasyon", note: "Bölgesel seans", price: 2000 },
-        { id: "igneli", name: "İğneli Epilasyon", note: "Hassas kök uygulaması", price: 2000 },
-        { id: "kirpik", name: "Kirpik Lifting", note: "Keratin destekli bakım", price: 1000 },
-        { id: "protez", name: "Protez Tırnak", note: "Uzun ömürlü tasarım", price: 2000 },
-        { id: "dudak", name: "Kalıcı Dudak Renklendirme", note: "Doğal tonlama", price: 2000 },
-        { id: "cilt", name: "Analizli Cilt Bakımı", note: "Cilt tipine özel protokol", price: 2000 },
-        { id: "kas-altin", name: "Altın Oran Kaş Tasarımı", note: "Yüz hattına göre ölçüm", price: 2000 },
-        { id: "brezilya", name: "Brezilya Fönü", note: "Yoğun düzleştirme", price: 2000 },
-        { id: "keratin", name: "Keratin", note: "Onarıcı saç bakımı", price: 2000 },
-        { id: "botoks", name: "Saç Botoksu", note: "Parlaklık ve dolgunluk", price: 2000 },
-        { id: "kas-biyik", name: "Kaş ve Bıyık", note: "Hızlı bakım", price: 300 },
-        { id: "incelme", name: "Bölgesel İncelme Uygulaması", note: "Seans planlamalı", price: 2000 }
-      ];
+    const SERVICES = [
+      { id: "kas-biyik", name: "Kaş ve Bıyık", price: 300, note: "Sabit bakım tarifesi" },
+      { id: "kirpik", name: "Kirpik Lifting", price: 1000, note: "Sabit bakım tarifesi" },
+      { id: "lazer", name: "Lazer Epilasyon", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "igneli", name: "İğneli Epilasyon", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "protez", name: "Protez Tırnak", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "dudak", name: "Kalıcı Dudak Renklendirme", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "cilt", name: "Analizli Cilt Bakımı", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "kas-altin", name: "Altın Oran Kaş Tasarımı", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "brezilya", name: "Brezilya Fönü", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "keratin", name: "Keratin Bakımı", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "botoks", name: "Saç Botoksu", price: 2000, note: "Sabit uygulama tarifesi" },
+      { id: "incelme", name: "Bölgesel İncelme", price: 2000, note: "Sabit uygulama tarifesi" }
+    ];
 
-      function loadCart() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || "{}");
-          return saved && typeof saved === "object" ? saved : {};
-        } catch (_) {
-          return {};
-        }
+    let cart = loadCart();
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
       }
+    }
 
-      function saveCart(cart) {
-        try { localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart)); } catch (_) {}
-      }
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch {}
+    }
 
-      function formatTL(amount) {
-        return amount.toLocaleString("tr-TR") + " TL";
-      }
+    function formatTL(amount) {
+      return amount.toLocaleString("tr-TR") + " TL";
+    }
 
-      let cart = loadCart();
-
-      const gridEl = document.getElementById("services-grid");
-      const cartListEl = document.getElementById("cart-list");
-      const cartCountEl = document.getElementById("cart-count");
-      const cartTotalEl = document.getElementById("cart-total");
-      const waCheckoutEl = document.getElementById("wa-checkout");
-      const stickyWaEl = document.getElementById("sticky-wa-link");
-
-      function renderServices() {
-        gridEl.innerHTML = SERVICES.map((s) => {
-          const inCart = cart[s.id] || 0;
-          const waMsg = encodeURIComponent(`Merhaba, ${s.name} (${formatTL(s.price)}) hakkında bilgi ve randevu almak istiyorum.`);
-          return `
-            <article class="card">
-              <div>
-                <h3>${s.name}</h3>
-                <p class="note">${s.note}</p>
-              </div>
-              <div class="price-row">
-                <span class="price">${formatTL(s.price)}</span>
-                ${inCart > 0 ? `<span class="note">Sepette: ${inCart}</span>` : ""}
-              </div>
-              <button class="btn btn-add" type="button" data-add="${s.id}">
-                ${inCart > 0 ? "Bir Adet Daha Ekle" : "Sepete Ekle"}
-              </button>
-              <div class="card-links">
-                <a class="wa-link" href="https://wa.me/${WA_PHONE}?text=${waMsg}" target="_blank" rel="noopener">Randevu / Bilgi →</a>
-              </div>
-            </article>
-          `;
-        }).join("");
-      }
-
-      function renderCart() {
-        const entries = SERVICES
-          .filter((s) => (cart[s.id] || 0) > 0)
-          .map((s) => ({
-            ...s,
-            qty: cart[s.id],
-            lineTotal: cart[s.id] * s.price
-          }));
-
-        const totalQty = entries.reduce((sum, item) => sum + item.qty, 0);
-        const totalTL = entries.reduce((sum, item) => sum + item.lineTotal, 0);
-
-        cartCountEl.textContent = `${totalQty} işlem`;
-        cartTotalEl.textContent = formatTL(totalTL);
-
-        if (entries.length === 0) {
-          cartListEl.innerHTML = `<p class="cart-empty">Sepetiniz boş. Sol listeden işlem ekleyebilirsiniz.</p>`;
-          const fallbackUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Merhaba, Nursel Güzellik Salonu için randevu almak istiyorum.")}`;
-          waCheckoutEl.href = fallbackUrl;
-          stickyWaEl.href = fallbackUrl;
-          stickyWaEl.textContent = "WhatsApp ile Hızlı Randevu Al";
-          return;
-        }
-
-        cartListEl.innerHTML = entries.map((item) => `
-          <div class="cart-item">
-            <div class="cart-item-top">
-              <span>${item.name}</span>
-              <span>${formatTL(item.lineTotal)}</span>
-            </div>
-            <div class="cart-item-bottom">
-              <div class="qty-box">
-                <button class="qty-btn" type="button" data-dec="${item.id}" aria-label="Azalt">−</button>
-                <span>${item.qty}</span>
-                <button class="qty-btn" type="button" data-inc="${item.id}" aria-label="Artır">+</button>
-              </div>
-              <button class="btn btn-remove" type="button" data-remove="${item.id}">Çıkar</button>
-            </div>
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      grid.innerHTML = SERVICES.map(service => `
+        <article class="service-card">
+          <div>
+            <div class="service-title">${service.name}</div>
+            <div class="service-price">${formatTL(service.price)}</div>
+            <p class="service-note">${service.note}</p>
           </div>
-        `).join("");
+          <button class="add-btn" type="button" onclick="addToCart('${service.id}')">Sepete Ekle</button>
+        </article>
+      `).join("");
+    }
 
-        const lines = [
-          "Merhaba, Nursel Güzellik Salonu için sepetimi onaylıyorum:",
-          ...entries.map((i) => `- ${i.name} x${i.qty}: ${formatTL(i.lineTotal)}`),
-          `Toplam: ${formatTL(totalTL)}`
-        ];
-        const checkoutUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
-        waCheckoutEl.href = checkoutUrl;
-        stickyWaEl.href = checkoutUrl;
-        stickyWaEl.textContent = `Sepeti Onayla (${totalQty} işlem • ${formatTL(totalTL)})`;
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      renderCartSummary();
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      saveCart();
+      renderCartSummary();
+      renderCartModal();
+    }
+
+    function clearCart() {
+      cart = {};
+      saveCart();
+      renderCartSummary();
+      renderCartModal();
+    }
+
+    function getCartTotals() {
+      let count = 0;
+      let total = 0;
+      const lines = [];
+
+      SERVICES.forEach(service => {
+        const qty = cart[service.id] || 0;
+        if (qty > 0) {
+          const lineTotal = qty * service.price;
+          count += qty;
+          total += lineTotal;
+          lines.push({ ...service, qty, lineTotal });
+        }
+      });
+
+      return { count, total, lines };
+    }
+
+    function renderCartSummary() {
+      const { count, total } = getCartTotals();
+      document.getElementById("cartTotalText").textContent = "Sepet: " + formatTL(total);
+      document.getElementById("cartCountText").textContent = `(${count} işlem)`;
+    }
+
+    function renderCartModal() {
+      const { total, lines } = getCartTotals();
+      const container = document.getElementById("cartItemsContainer");
+      document.getElementById("modalTotalText").textContent = formatTL(total);
+
+      if (lines.length === 0) {
+        container.innerHTML = '<p style="color:#6b5647;padding:12px 0;">Sepetiniz şu an boş.</p>';
+        return;
       }
 
-      gridEl.addEventListener("click", (e) => {
-        const id = e.target.closest("[data-add]")?.dataset.add;
-        if (!id) return;
-        cart[id] = (cart[id] || 0) + 1;
-        saveCart(cart);
-        renderServices();
-        renderCart();
-      });
+      container.innerHTML = lines.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700;">${item.name}</div>
+            <div style="font-size:13px;color:#6b5647;">${formatTL(item.price)} x ${item.qty} = ${formatTL(item.lineTotal)}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" type="button" onclick="changeQty('${item.id}', -1)">-</button>
+            <span style="min-width:20px;text-align:center;font-weight:700;">${item.qty}</span>
+            <button class="qty-btn" type="button" onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
 
-      cartListEl.addEventListener("click", (e) => {
-        const btn = e.target.closest("button");
-        if (!btn) return;
-        if (btn.dataset.inc) {
-          const id = btn.dataset.inc;
-          cart[id] = (cart[id] || 0) + 1;
-        } else if (btn.dataset.dec) {
-          const id = btn.dataset.dec;
-          cart[id] = Math.max(0, (cart[id] || 0) - 1);
-          if (cart[id] === 0) delete cart[id];
-        } else if (btn.dataset.remove) {
-          delete cart[btn.dataset.remove];
-        }
-        saveCart(cart);
-        renderServices();
-        renderCart();
-      });
+    function checkoutWhatsApp() {
+      const { total, lines } = getCartTotals();
+      let message = "Merhaba Nursel Güzellik Salonu, randevu talebim:
 
-      document.getElementById("clear-cart").addEventListener("click", () => {
-        cart = {};
-        saveCart(cart);
-        renderServices();
-        renderCart();
-      });
+";
 
-      renderServices();
-      renderCart();
-    })();
+      if (lines.length === 0) {
+        message += "- Hizmet seçimi için bilgi almak istiyorum.";
+      } else {
+        lines.forEach(item => {
+          message += `- ${item.name} (${item.qty} adet): ${formatTL(item.lineTotal)}
+`;
+        });
+        message += `
+Toplam Tutar: ${formatTL(total)}`;
+      }
+
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+    document.getElementById("cartModal").addEventListener("click", (e) => {
+      if (e.target.id === "cartModal") {
+        e.currentTarget.classList.remove("open");
+      }
+    });
+    document.getElementById("clearCartBtn").addEventListener("click", clearCart);
+    document.getElementById("checkoutWaBtn").addEventListener("click", checkoutWhatsApp);
+    document.getElementById("modalCheckoutWaBtn").addEventListener("click", checkoutWhatsApp);
+
+    renderServices();
+    renderCartSummary();
   </script>
 </body>
 </html>
