@@ -29,21 +29,28 @@
       line-height: 1.55;
       padding-bottom: 92px;
     }
-    .container { max-width: 1240px; margin: 0 auto; padding: 28px 24px; position: relative; z-index: 2; }
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      position: relative;
+      z-index: 2;
+    }
     header {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 32px 24px;
+      padding: 36px 32px;
       text-align: center;
     }
     .hero-img {
       width: 100%;
-      max-width: 560px;
+      max-width: 720px;
       height: auto;
       border-radius: 14px;
       border: 1px solid var(--border);
-      margin: 0 auto 20px;
+      margin: 0 auto 22px;
       display: block;
       box-shadow: 0 8px 24px rgba(154, 101, 40, 0.14);
     }
@@ -59,8 +66,8 @@
       margin-bottom: 10px;
       font-weight: 700;
     }
-    h1 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 6px; }
-    .owner { color: var(--accent); font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: clamp(30px, 3.6vw, 46px); margin-bottom: 6px; }
+    .owner { color: var(--accent); font-weight: 600; margin-bottom: 18px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .btn {
       display: inline-flex;
@@ -70,7 +77,7 @@
       text-decoration: none;
       border: none;
       cursor: pointer;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 15px;
@@ -101,11 +108,11 @@
     .btn-outline { border: 1px solid var(--border); color: var(--text); background: #fff; }
     .btn-add { background: var(--accent); color: #fff; width: 100%; padding: 10px 14px; font-size: 14px; }
     .btn-remove { background: #fff2f2; color: #a62626; border: 1px solid #f2c8c8; padding: 6px 10px; font-size: 13px; }
-    section { margin-top: 32px; }
-    h2 { font-size: 22px; margin-bottom: 14px; }
+    section { margin-top: 34px; }
+    h2 { font-size: 23px; margin-bottom: 14px; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
     }
     .card {
@@ -121,7 +128,7 @@
     .card h3 { font-size: 17px; }
     .note { color: var(--muted); font-size: 13px; }
     .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .price { font-size: 19px; font-weight: 800; color: var(--accent-dark); }
+    .price { font-size: 20px; font-weight: 800; color: var(--accent-dark); }
     .card-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .card a.wa-link {
       color: var(--accent-dark);
@@ -131,15 +138,15 @@
     }
     .shop-layout {
       display: grid;
-      grid-template-columns: minmax(0, 2.1fr) minmax(300px, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 3fr) minmax(340px, 1.15fr);
+      gap: 24px;
       align-items: start;
     }
     .cart-panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 22px;
       position: sticky;
       top: 20px;
     }
@@ -151,7 +158,7 @@
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
-    .cart-list { display: grid; gap: 10px; max-height: 360px; overflow-y: auto; }
+    .cart-list { display: grid; gap: 10px; max-height: 380px; overflow-y: auto; }
     .cart-item {
       border: 1px solid var(--border);
       background: #fdfaf5;
@@ -180,14 +187,14 @@
       display: grid;
       gap: 10px;
     }
-    .total-line { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; }
+    .total-line { display: flex; justify-content: space-between; font-size: 19px; font-weight: 800; }
     .helper-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .helper-row .btn { flex: 1; font-size: 13px; padding: 9px 12px; }
+    .helper-row .btn { flex: 1; font-size: 13px; padding: 10px 12px; }
     details {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 16px 20px;
       margin-bottom: 10px;
     }
     summary { cursor: pointer; font-weight: 600; }
@@ -196,7 +203,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 22px;
       display: grid;
       gap: 8px;
       font-size: 15px;
@@ -222,7 +229,7 @@
     }
     .sticky-wa a {
       width: 100%;
-      max-width: 1240px;
+      max-width: 1440px;
       text-align: center;
       background: var(--wa);
       color: #fff;
@@ -239,13 +246,18 @@
       pointer-events: none;
       z-index: 5;
     }
+    @media (max-width: 1180px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 960px) {
       .shop-layout { grid-template-columns: 1fr; }
       .cart-panel { position: static; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .container { padding: 18px 14px; }
       header { padding: 22px 16px; }
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -268,7 +280,7 @@
     <section id="tanitim-filmi">
       <h2>Tanıtım Filmi</h2>
       <div class="info-box">
-        <video controls playsinline preload="metadata" poster="file_00000000937c9210a5bf5853bcf1a39c.png" style="width:100%; max-height:560px; object-fit:cover; border-radius:12px; display:block;">
+        <video controls playsinline preload="metadata" poster="file_00000000937c9210a5bf5853bcf1a39c.png" style="width:100%; max-height:620px; object-fit:cover; border-radius:12px; display:block;">
           <source src="x.mp4" type="video/mp4" />
           Tarayıcınız video oynatmayı desteklemiyor.
         </video>
@@ -276,7 +288,7 @@
     </section>
 
     <section id="hizmetler">
-      <h2>Hizmetler, Fiyatlar ve Sepet (800 TL – 3.000 TL)</h2>
+      <h2>Hizmetler, Sabit Fiyatlar ve Sepet</h2>
       <div class="shop-layout">
         <div class="grid" id="services-grid"></div>
 
@@ -292,11 +304,10 @@
               <span id="cart-total">0 TL</span>
             </div>
             <a class="btn btn-wa" id="wa-checkout" href="https://wa.me/905317652271" target="_blank" rel="noopener">
-              Sepeti WhatsApp ile Gönder
+              Sepeti Onayla (WhatsApp)
             </a>
             <div class="helper-row">
               <button class="btn btn-outline" type="button" id="clear-cart">Sepeti Temizle</button>
-              <button class="btn btn-services" type="button" id="reroll-prices">Fiyatları Yeniden Dağıt</button>
             </div>
           </div>
         </aside>
@@ -307,7 +318,7 @@
       <h2>Sık Sorulan Sorular</h2>
       <details>
         <summary>Randevuyu nasıl oluşturabilirim?</summary>
-        <p>Sepete işlem ekleyip WhatsApp butonuna basarak veya doğrudan 0531 765 22 71 hattına tarih ve saat talebini iletebilirsin.</p>
+        <p>Sepete işlem ekleyip <strong>Sepeti Onayla (WhatsApp)</strong> butonuna basarak seçili işlemler ve toplam tutar ile 0531 765 22 71 hattına mesaj gönderebilirsin.</p>
       </details>
       <details>
         <summary>Salon nerede bulunuyor?</summary>
@@ -485,46 +496,23 @@
 
   <script>
     (function () {
-      const STORAGE_PRICES_KEY = "nursel_salon_random_prices_v1";
-      const STORAGE_CART_KEY = "nursel_salon_cart_v1";
+      const STORAGE_CART_KEY = "nursel_salon_cart_v2";
       const WA_PHONE = "905317652271";
 
       const SERVICES = [
-        { id: "lazer", name: "Lazer Epilasyon", note: "Bölgesel seans" },
-        { id: "igneli", name: "İğneli Epilasyon", note: "Hassas kök uygulaması" },
-        { id: "kirpik", name: "Kirpik Lifting", note: "Keratin destekli bakım" },
-        { id: "protez", name: "Protez Tırnak", note: "Uzun ömürlü tasarım" },
-        { id: "dudak", name: "Kalıcı Dudak Renklendirme", note: "Doğal tonlama" },
-        { id: "cilt", name: "Analizli Cilt Bakımı", note: "Cilt tipine özel protokol" },
-        { id: "kas-altin", name: "Altın Oran Kaş Tasarımı", note: "Yüz hattına göre ölçüm" },
-        { id: "brezilya", name: "Brezilya Fönü", note: "Yoğun düzleştirme" },
-        { id: "keratin", name: "Keratin", note: "Onarıcı saç bakımı" },
-        { id: "botoks", name: "Saç Botoksu", note: "Parlaklık ve dolgunluk" },
-        { id: "kas-biyik", name: "Kaş ve Bıyık", note: "Hızlı bakım" },
-        { id: "incelme", name: "Bölgesel İncelme Uygulaması", note: "Seans planlamalı" }
+        { id: "lazer", name: "Lazer Epilasyon", note: "Bölgesel seans", price: 2000 },
+        { id: "igneli", name: "İğneli Epilasyon", note: "Hassas kök uygulaması", price: 2000 },
+        { id: "kirpik", name: "Kirpik Lifting", note: "Keratin destekli bakım", price: 1000 },
+        { id: "protez", name: "Protez Tırnak", note: "Uzun ömürlü tasarım", price: 2000 },
+        { id: "dudak", name: "Kalıcı Dudak Renklendirme", note: "Doğal tonlama", price: 2000 },
+        { id: "cilt", name: "Analizli Cilt Bakımı", note: "Cilt tipine özel protokol", price: 2000 },
+        { id: "kas-altin", name: "Altın Oran Kaş Tasarımı", note: "Yüz hattına göre ölçüm", price: 2000 },
+        { id: "brezilya", name: "Brezilya Fönü", note: "Yoğun düzleştirme", price: 2000 },
+        { id: "keratin", name: "Keratin", note: "Onarıcı saç bakımı", price: 2000 },
+        { id: "botoks", name: "Saç Botoksu", note: "Parlaklık ve dolgunluk", price: 2000 },
+        { id: "kas-biyik", name: "Kaş ve Bıyık", note: "Hızlı bakım", price: 300 },
+        { id: "incelme", name: "Bölgesel İncelme Uygulaması", note: "Seans planlamalı", price: 2000 }
       ];
-
-      function randomPrice() {
-        const minSteps = 800 / 50;
-        const maxSteps = 3000 / 50;
-        const step = Math.floor(Math.random() * (maxSteps - minSteps + 1)) + minSteps;
-        return step * 50;
-      }
-
-      function loadPrices(forceNew) {
-        if (!forceNew) {
-          try {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_PRICES_KEY) || "null");
-            if (saved && SERVICES.every((s) => typeof saved[s.id] === "number")) {
-              return saved;
-            }
-          } catch (_) {}
-        }
-        const generated = {};
-        for (const s of SERVICES) generated[s.id] = randomPrice();
-        try { localStorage.setItem(STORAGE_PRICES_KEY, JSON.stringify(generated)); } catch (_) {}
-        return generated;
-      }
 
       function loadCart() {
         try {
@@ -543,7 +531,6 @@
         return amount.toLocaleString("tr-TR") + " TL";
       }
 
-      let prices = loadPrices(false);
       let cart = loadCart();
 
       const gridEl = document.getElementById("services-grid");
@@ -555,9 +542,8 @@
 
       function renderServices() {
         gridEl.innerHTML = SERVICES.map((s) => {
-          const price = prices[s.id];
           const inCart = cart[s.id] || 0;
-          const waMsg = encodeURIComponent(`Merhaba, ${s.name} (${formatTL(price)}) hakkında bilgi ve randevu almak istiyorum.`);
+          const waMsg = encodeURIComponent(`Merhaba, ${s.name} (${formatTL(s.price)}) hakkında bilgi ve randevu almak istiyorum.`);
           return `
             <article class="card">
               <div>
@@ -565,7 +551,7 @@
                 <p class="note">${s.note}</p>
               </div>
               <div class="price-row">
-                <span class="price">${formatTL(price)}</span>
+                <span class="price">${formatTL(s.price)}</span>
                 ${inCart > 0 ? `<span class="note">Sepette: ${inCart}</span>` : ""}
               </div>
               <button class="btn btn-add" type="button" data-add="${s.id}">
@@ -585,8 +571,7 @@
           .map((s) => ({
             ...s,
             qty: cart[s.id],
-            unitPrice: prices[s.id],
-            lineTotal: cart[s.id] * prices[s.id]
+            lineTotal: cart[s.id] * s.price
           }));
 
         const totalQty = entries.reduce((sum, item) => sum + item.qty, 0);
@@ -622,14 +607,14 @@
         `).join("");
 
         const lines = [
-          "Merhaba, Nursel Güzellik Salonu için seçtiğim işlemler:",
+          "Merhaba, Nursel Güzellik Salonu için sepetimi onaylıyorum:",
           ...entries.map((i) => `- ${i.name} x${i.qty}: ${formatTL(i.lineTotal)}`),
           `Toplam: ${formatTL(totalTL)}`
         ];
         const checkoutUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
         waCheckoutEl.href = checkoutUrl;
-        stickyWaEl.href = "#sepet";
-        stickyWaEl.textContent = `Sepeti Gör (${totalQty} işlem • ${formatTL(totalTL)})`;
+        stickyWaEl.href = checkoutUrl;
+        stickyWaEl.textContent = `Sepeti Onayla (${totalQty} işlem • ${formatTL(totalTL)})`;
       }
 
       gridEl.addEventListener("click", (e) => {
@@ -662,12 +647,6 @@
       document.getElementById("clear-cart").addEventListener("click", () => {
         cart = {};
         saveCart(cart);
-        renderServices();
-        renderCart();
-      });
-
-      document.getElementById("reroll-prices").addEventListener("click", () => {
-        prices = loadPrices(true);
         renderServices();
         renderCart();
       });
