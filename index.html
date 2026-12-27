@@ -7,7 +7,7 @@
   <meta name="description" content="Nursel Güzellik Salonu — Lazer epilasyon, iğneli epilasyon, kirpik lifting, protez tırnak, kalıcı dudak renklendirme, analizli cilt bakımı, altın oran kaş tasarımı ve saç bakımı. Akbez Mh., Hassa / Hatay." />
   <meta property="og:title" content="Nursel Güzellik Salonu — Nursel Çalışkan" />
   <meta property="og:description" content="WhatsApp üzerinden hızlı randevu: +90 531 765 22 71 • Akbez Mh., Hassa / Hatay" />
-  <meta property="og:image" content="https://orucusezer0-del.github.io/nursel-salon/file_00000000937c9210a5bf585.png" />
+  <meta property="og:image" content="https://orucusezer0-del.github.io/nursel-salon/file_00000000937c9210a5bf5853bcf1a39c.png" />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -21,12 +21,13 @@
       --border: #eadbc6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
     .container { max-width: 1240px; margin: 0 auto; padding: 28px 24px; position: relative; z-index: 2; }
     header {
@@ -62,33 +63,44 @@
     .owner { color: var(--accent); font-weight: 600; margin-bottom: 16px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       padding: 12px 20px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 15px;
+      transition: transform 0.12s ease;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-ig {
       background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       color: #fff;
-      border: none;
       box-shadow: 0 6px 16px rgba(220, 39, 67, 0.22);
     }
     .btn-services {
       background: linear-gradient(135deg, #c98a38 0%, #9a6528 100%);
       color: #fff;
-      border: none;
       box-shadow: 0 6px 16px rgba(154, 101, 40, 0.24);
     }
     .btn-campaigns {
       background: linear-gradient(135deg, #b85d79 0%, #7d3c52 100%);
       color: #fff;
-      border: none;
       box-shadow: 0 6px 16px rgba(125, 60, 82, 0.22);
     }
+    .btn-prices {
+      background: linear-gradient(135deg, #2b6cb0 0%, #1e4e8c 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(30, 78, 140, 0.22);
+    }
     .btn-outline { border: 1px solid var(--border); color: var(--text); background: #fff; }
+    .btn-add { background: var(--accent); color: #fff; width: 100%; padding: 10px 14px; font-size: 14px; }
+    .btn-remove { background: #fff2f2; color: #a62626; border: 1px solid #f2c8c8; padding: 6px 10px; font-size: 13px; }
     section { margin-top: 32px; }
     h2 { font-size: 22px; margin-bottom: 14px; }
     .grid {
@@ -107,13 +119,70 @@
       gap: 12px;
     }
     .card h3 { font-size: 17px; }
-    .card a {
-      align-self: flex-start;
+    .note { color: var(--muted); font-size: 13px; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .price { font-size: 19px; font-weight: 800; color: var(--accent-dark); }
+    .card-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .card a.wa-link {
       color: var(--accent-dark);
       font-weight: 600;
       font-size: 14px;
       text-decoration: none;
     }
+    .shop-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .cart-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+    }
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .cart-list { display: grid; gap: 10px; max-height: 360px; overflow-y: auto; }
+    .cart-item {
+      border: 1px solid var(--border);
+      background: #fdfaf5;
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .cart-item-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 14px; }
+    .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .qty-box { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-empty { color: var(--muted); font-size: 14px; padding: 14px 0; text-align: center; }
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .total-line { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; }
+    .helper-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .helper-row .btn { flex: 1; font-size: 13px; padding: 9px 12px; }
     details {
       background: var(--card);
       border: 1px solid var(--border);
@@ -170,6 +239,10 @@
       pointer-events: none;
       z-index: 5;
     }
+    @media (max-width: 960px) {
+      .shop-layout { grid-template-columns: 1fr; }
+      .cart-panel { position: static; }
+    }
     @media (max-width: 640px) {
       .container { padding: 18px 14px; }
       header { padding: 22px 16px; }
@@ -187,6 +260,7 @@
         <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20Nursel%20G%C3%BCzellik%20Salonu%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu (0531 765 22 71)</a>
         <a class="btn btn-ig" href="https://www.instagram.com/nursel7042/" target="_blank" rel="noopener">Instagram (@nursel7042)</a>
         <a class="btn btn-services" href="#hizmetler">Hizmetleri İncele</a>
+        <a class="btn btn-prices" href="#sepet">Fiyatlar &amp; Sepet</a>
         <a class="btn btn-campaigns" href="kampanyalar.html">Kampanyalar &amp; Bilgi</a>
       </div>
     </header>
@@ -202,56 +276,30 @@
     </section>
 
     <section id="hizmetler">
-      <h2>Hizmetlerimiz</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Lazer Epilasyon</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Lazer%20Epilasyon%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>İğneli Epilasyon</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20%C4%B0%C4%9Fneli%20Epilasyon%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Kirpik Lifting</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Kirpik%20Lifting%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Protez Tırnak</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Protez%20T%C4%B1rnak%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Kalıcı Dudak Renklendirme</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Kal%C4%B1c%C4%B1%20Dudak%20Renklendirme%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Analizli Cilt Bakımı</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Analizli%20Cilt%20Bak%C4%B1m%C4%B1%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Altın Oran Kaş Tasarımı</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Alt%C4%B1n%20Oran%20Ka%C5%9F%20Tasar%C4%B1m%C4%B1%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Brezilya Fönü</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Brezilya%20F%C3%B6n%C3%BC%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Keratin</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Keratin%20bak%C4%B1m%C4%B1%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Saç Botoksu</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Sa%C3%A7%20Botoksu%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Kaş ve Bıyık</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20Ka%C5%9F%20ve%20B%C4%B1y%C4%B1k%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
-        <article class="card">
-          <h3>Bölgesel İncelme Uygulaması</h3>
-          <a href="https://wa.me/905317652271?text=Merhaba%2C%20B%C3%B6lgesel%20%C4%B0ncelme%20Uygulamas%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">Randevu / Bilgi →</a>
-        </article>
+      <h2>Hizmetler, Fiyatlar ve Sepet (800 TL – 3.000 TL)</h2>
+      <div class="shop-layout">
+        <div class="grid" id="services-grid"></div>
+
+        <aside class="cart-panel" id="sepet" aria-label="Randevu Sepeti">
+          <div class="cart-header">
+            <h2>Sepetim</h2>
+            <span class="note" id="cart-count">0 işlem</span>
+          </div>
+          <div class="cart-list" id="cart-list"></div>
+          <div class="cart-footer">
+            <div class="total-line">
+              <span>Toplam</span>
+              <span id="cart-total">0 TL</span>
+            </div>
+            <a class="btn btn-wa" id="wa-checkout" href="https://wa.me/905317652271" target="_blank" rel="noopener">
+              Sepeti WhatsApp ile Gönder
+            </a>
+            <div class="helper-row">
+              <button class="btn btn-outline" type="button" id="clear-cart">Sepeti Temizle</button>
+              <button class="btn btn-services" type="button" id="reroll-prices">Fiyatları Yeniden Dağıt</button>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -259,7 +307,7 @@
       <h2>Sık Sorulan Sorular</h2>
       <details>
         <summary>Randevuyu nasıl oluşturabilirim?</summary>
-        <p>Hizmet kartındaki bağlantıya veya WhatsApp butonuna basarak 0531 765 22 71 hattına tarih ve saat talebini iletebilirsin.</p>
+        <p>Sepete işlem ekleyip WhatsApp butonuna basarak veya doğrudan 0531 765 22 71 hattına tarih ve saat talebini iletebilirsin.</p>
       </details>
       <details>
         <summary>Salon nerede bulunuyor?</summary>
@@ -283,7 +331,7 @@
   </main>
 
   <div class="sticky-wa">
-    <a href="https://wa.me/905317652271?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Hızlı Randevu Al</a>
+    <a id="sticky-wa-link" href="https://wa.me/905317652271?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile Hızlı Randevu Al</a>
   </div>
 
   <canvas id="starfield" aria-hidden="true"></canvas>
@@ -432,6 +480,200 @@
       window.addEventListener("load", tryPlay);
       document.addEventListener("pointerdown", tryPlay, { passive: true });
       document.addEventListener("keydown", tryPlay);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const STORAGE_PRICES_KEY = "nursel_salon_random_prices_v1";
+      const STORAGE_CART_KEY = "nursel_salon_cart_v1";
+      const WA_PHONE = "905317652271";
+
+      const SERVICES = [
+        { id: "lazer", name: "Lazer Epilasyon", note: "Bölgesel seans" },
+        { id: "igneli", name: "İğneli Epilasyon", note: "Hassas kök uygulaması" },
+        { id: "kirpik", name: "Kirpik Lifting", note: "Keratin destekli bakım" },
+        { id: "protez", name: "Protez Tırnak", note: "Uzun ömürlü tasarım" },
+        { id: "dudak", name: "Kalıcı Dudak Renklendirme", note: "Doğal tonlama" },
+        { id: "cilt", name: "Analizli Cilt Bakımı", note: "Cilt tipine özel protokol" },
+        { id: "kas-altin", name: "Altın Oran Kaş Tasarımı", note: "Yüz hattına göre ölçüm" },
+        { id: "brezilya", name: "Brezilya Fönü", note: "Yoğun düzleştirme" },
+        { id: "keratin", name: "Keratin", note: "Onarıcı saç bakımı" },
+        { id: "botoks", name: "Saç Botoksu", note: "Parlaklık ve dolgunluk" },
+        { id: "kas-biyik", name: "Kaş ve Bıyık", note: "Hızlı bakım" },
+        { id: "incelme", name: "Bölgesel İncelme Uygulaması", note: "Seans planlamalı" }
+      ];
+
+      function randomPrice() {
+        const minSteps = 800 / 50;
+        const maxSteps = 3000 / 50;
+        const step = Math.floor(Math.random() * (maxSteps - minSteps + 1)) + minSteps;
+        return step * 50;
+      }
+
+      function loadPrices(forceNew) {
+        if (!forceNew) {
+          try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_PRICES_KEY) || "null");
+            if (saved && SERVICES.every((s) => typeof saved[s.id] === "number")) {
+              return saved;
+            }
+          } catch (_) {}
+        }
+        const generated = {};
+        for (const s of SERVICES) generated[s.id] = randomPrice();
+        try { localStorage.setItem(STORAGE_PRICES_KEY, JSON.stringify(generated)); } catch (_) {}
+        return generated;
+      }
+
+      function loadCart() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_CART_KEY) || "{}");
+          return saved && typeof saved === "object" ? saved : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveCart(cart) {
+        try { localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cart)); } catch (_) {}
+      }
+
+      function formatTL(amount) {
+        return amount.toLocaleString("tr-TR") + " TL";
+      }
+
+      let prices = loadPrices(false);
+      let cart = loadCart();
+
+      const gridEl = document.getElementById("services-grid");
+      const cartListEl = document.getElementById("cart-list");
+      const cartCountEl = document.getElementById("cart-count");
+      const cartTotalEl = document.getElementById("cart-total");
+      const waCheckoutEl = document.getElementById("wa-checkout");
+      const stickyWaEl = document.getElementById("sticky-wa-link");
+
+      function renderServices() {
+        gridEl.innerHTML = SERVICES.map((s) => {
+          const price = prices[s.id];
+          const inCart = cart[s.id] || 0;
+          const waMsg = encodeURIComponent(`Merhaba, ${s.name} (${formatTL(price)}) hakkında bilgi ve randevu almak istiyorum.`);
+          return `
+            <article class="card">
+              <div>
+                <h3>${s.name}</h3>
+                <p class="note">${s.note}</p>
+              </div>
+              <div class="price-row">
+                <span class="price">${formatTL(price)}</span>
+                ${inCart > 0 ? `<span class="note">Sepette: ${inCart}</span>` : ""}
+              </div>
+              <button class="btn btn-add" type="button" data-add="${s.id}">
+                ${inCart > 0 ? "Bir Adet Daha Ekle" : "Sepete Ekle"}
+              </button>
+              <div class="card-links">
+                <a class="wa-link" href="https://wa.me/${WA_PHONE}?text=${waMsg}" target="_blank" rel="noopener">Randevu / Bilgi →</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderCart() {
+        const entries = SERVICES
+          .filter((s) => (cart[s.id] || 0) > 0)
+          .map((s) => ({
+            ...s,
+            qty: cart[s.id],
+            unitPrice: prices[s.id],
+            lineTotal: cart[s.id] * prices[s.id]
+          }));
+
+        const totalQty = entries.reduce((sum, item) => sum + item.qty, 0);
+        const totalTL = entries.reduce((sum, item) => sum + item.lineTotal, 0);
+
+        cartCountEl.textContent = `${totalQty} işlem`;
+        cartTotalEl.textContent = formatTL(totalTL);
+
+        if (entries.length === 0) {
+          cartListEl.innerHTML = `<p class="cart-empty">Sepetiniz boş. Sol listeden işlem ekleyebilirsiniz.</p>`;
+          const fallbackUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Merhaba, Nursel Güzellik Salonu için randevu almak istiyorum.")}`;
+          waCheckoutEl.href = fallbackUrl;
+          stickyWaEl.href = fallbackUrl;
+          stickyWaEl.textContent = "WhatsApp ile Hızlı Randevu Al";
+          return;
+        }
+
+        cartListEl.innerHTML = entries.map((item) => `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <span>${item.name}</span>
+              <span>${formatTL(item.lineTotal)}</span>
+            </div>
+            <div class="cart-item-bottom">
+              <div class="qty-box">
+                <button class="qty-btn" type="button" data-dec="${item.id}" aria-label="Azalt">−</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" type="button" data-inc="${item.id}" aria-label="Artır">+</button>
+              </div>
+              <button class="btn btn-remove" type="button" data-remove="${item.id}">Çıkar</button>
+            </div>
+          </div>
+        `).join("");
+
+        const lines = [
+          "Merhaba, Nursel Güzellik Salonu için seçtiğim işlemler:",
+          ...entries.map((i) => `- ${i.name} x${i.qty}: ${formatTL(i.lineTotal)}`),
+          `Toplam: ${formatTL(totalTL)}`
+        ];
+        const checkoutUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+        waCheckoutEl.href = checkoutUrl;
+        stickyWaEl.href = "#sepet";
+        stickyWaEl.textContent = `Sepeti Gör (${totalQty} işlem • ${formatTL(totalTL)})`;
+      }
+
+      gridEl.addEventListener("click", (e) => {
+        const id = e.target.closest("[data-add]")?.dataset.add;
+        if (!id) return;
+        cart[id] = (cart[id] || 0) + 1;
+        saveCart(cart);
+        renderServices();
+        renderCart();
+      });
+
+      cartListEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        if (btn.dataset.inc) {
+          const id = btn.dataset.inc;
+          cart[id] = (cart[id] || 0) + 1;
+        } else if (btn.dataset.dec) {
+          const id = btn.dataset.dec;
+          cart[id] = Math.max(0, (cart[id] || 0) - 1);
+          if (cart[id] === 0) delete cart[id];
+        } else if (btn.dataset.remove) {
+          delete cart[btn.dataset.remove];
+        }
+        saveCart(cart);
+        renderServices();
+        renderCart();
+      });
+
+      document.getElementById("clear-cart").addEventListener("click", () => {
+        cart = {};
+        saveCart(cart);
+        renderServices();
+        renderCart();
+      });
+
+      document.getElementById("reroll-prices").addEventListener("click", () => {
+        prices = loadPrices(true);
+        renderServices();
+        renderCart();
+      });
+
+      renderServices();
+      renderCart();
     })();
   </script>
 </body>
