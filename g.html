@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galeri | Nursel Güzellik Salonu</title>
+  <title>İşlem Galerisi | Nursel Güzellik Salonu</title>
   <style>
     :root {
       --bg: #fdf8f0;
@@ -14,98 +14,129 @@
       --accent-dark: #744918;
       --wa: #1fa855;
       --border: #eadbc6;
+      --shadow: 0 10px 28px rgba(42, 29, 20, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 40px;
+      line-height: 1.55;
+      padding: 24px 20px 48px;
     }
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
-    header {
-      background: var(--card);
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f7ebd9 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
       margin-bottom: 24px;
     }
-    h1 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 8px; }
-    p.sub { color: var(--muted); margin-bottom: 16px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .top h1 { font-size: clamp(22px, 2.8vw, 32px); }
+    .top p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 700;
       font-size: 14px;
+      cursor: pointer;
     }
-    .btn-back { background: var(--accent); color: #fff; }
+    .btn-dark { background: #2a1d14; color: #fdf8f0; }
     .btn-wa { background: var(--wa); color: #fff; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
     }
-    .card {
+    .box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .card img {
+    .box img {
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
+      border-radius: 12px;
+      background: #f7ebd9;
       display: block;
     }
-    .card-body {
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .box h2 { font-size: 17px; margin-top: 10px; }
+    .box p { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+    .box-btn {
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
     }
-    .card-body h3 { font-size: 15px; }
-    .price { color: var(--accent-dark); font-weight: 700; font-size: 14px; white-space: nowrap; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>İşlem Galerisi</h1>
-      <p class="sub">Nursel Güzellik Salonu — Akbez Mh., Hassa / Hatay</p>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>İşlem Galerisi</h1>
+        <p>Nursel Güzellik Salonu • Akbez Mh., Hassa / Hatay</p>
+      </div>
       <div class="actions">
-        <a class="btn btn-back" href="index.html">Ana Sayfa</a>
-        <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20galeriyi%20inceledim%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu</a>
+        <a class="btn btn-dark" href="index.html">Ana Sayfaya Dön</a>
+        <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20%C4%B0%C5%9Flem%20galerisindeki%20uygulamalar%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu</a>
       </div>
     </header>
 
-    <div class="grid">
-      <article class="card"><img src="1798347580937.jpg" alt="Lazer Epilasyon" /><div class="card-body"><h3>Lazer Epilasyon</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347583791.jpg" alt="İğneli Epilasyon" /><div class="card-body"><h3>İğneli Epilasyon</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347585810.jpg" alt="Kirpik Lifting" /><div class="card-body"><h3>Kirpik Lifting</h3><span class="price">1.000 TL</span></div></article>
-      <article class="card"><img src="1798347587829.jpg" alt="Protez Tırnak" /><div class="card-body"><h3>Protez Tırnak</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347589882.jpg" alt="Kalıcı Dudak Renklendirme" /><div class="card-body"><h3>Kalıcı Dudak Renklendirme</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347592068.jpg" alt="Analizli Cilt Bakımı" /><div class="card-body"><h3>Analizli Cilt Bakımı</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347594599.jpg" alt="Altın Oran Kaş Tasarımı" /><div class="card-body"><h3>Altın Oran Kaş Tasarımı</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347596761.jpg" alt="Brezilya Fönü" /><div class="card-body"><h3>Brezilya Fönü</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347598173.jpg" alt="Keratin Bakımı" /><div class="card-body"><h3>Keratin Bakımı</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347601184.jpg" alt="Saç Botoksu" /><div class="card-body"><h3>Saç Botoksu</h3><span class="price">2.000 TL</span></div></article>
-      <article class="card"><img src="1798347603206.jpg" alt="Kaş ve Bıyık" /><div class="card-body"><h3>Kaş ve Bıyık</h3><span class="price">300 TL</span></div></article>
-      <article class="card"><img src="1798347605137.jpg" alt="Bölgesel İncelme" /><div class="card-body"><h3>Bölgesel İncelme</h3><span class="price">2.000 TL</span></div></article>
-    </div>
-  </main>
+    <section class="grid" id="galleryGrid"></section>
+  </div>
+
+  <script>
+    const WHATSAPP_PHONE = "905317652271";
+    const ITEMS = [
+      { title: "Logo ve Kurumsal Sunum", img: "file_00000000937c9210a5bf5853bcf1a39c.png", note: "Salon kimliği ve bakım sunumu" },
+      { title: "Cilt Bakımı Uygulamaları", img: "galeri-1.jpg", note: "Gözenek arındırma ve nem desteği" },
+      { title: "Kaş Laminasyon & Kirpik Lifting", img: "galeri-2.jpg", note: "Doğal form ve belirgin bakış" },
+      { title: "Kalıcı Dudak Renklendirme", img: "galeri-3.jpg", note: "Doğal tonlarda uygulama" },
+      { title: "Protez Tırnak & Bakım", img: "galeri-4.jpg", note: "Estetik ve dayanıklı görünüm" },
+      { title: "Saç & Bölgesel Bakım", img: "galeri-5.jpg", note: "Kişiye özel uygulama akışı" }
+    ];
+
+    const grid = document.getElementById("galleryGrid");
+    grid.innerHTML = ITEMS.map(item => `
+      <article class="box">
+        <div>
+          <img src="${item.img}" alt="${item.title}" onerror="this.src='file_00000000937c9210a5bf5853bcf1a39c.png';" />
+          <h2>${item.title}</h2>
+          <p>${item.note}</p>
+        </div>
+        <button class="box-btn" type="button" onclick="askGallery('${item.title.replace(/'/g, "\'")}')">Randevu &amp; Bilgi Al</button>
+      </article>
+    `).join("");
+
+    function askGallery(title) {
+      const msg = `Merhaba Nursel Güzellik Salonu, işlem galerisindeki "${title}" uygulaması için randevu ve bilgi almak istiyorum.`;
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+  </script>
 </body>
 </html>
