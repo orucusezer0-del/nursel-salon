@@ -100,7 +100,7 @@
 
     .media-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: minmax(280px, 1fr);
       gap: 18px;
       margin-bottom: 28px;
     }
@@ -112,18 +112,18 @@
       box-shadow: var(--shadow);
     }
     .media-card h2 { font-size: 17px; margin-bottom: 10px; }
-    video, audio { width: 100%; border-radius: 12px; display: block; }
+    video { width: 100%; border-radius: 12px; display: block; }
 
     .section-head {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      margin-bottom: 18px;
     }
     .section-head h2 { font-size: clamp(22px, 2.5vw, 30px); }
-    .section-head p { color: var(--muted); font-size: 14px; }
 
     .services-grid {
       display: grid;
@@ -243,6 +243,8 @@
   </style>
 </head>
 <body>
+  <audio id="ambientAudio" src="Muzik.mp3" loop preload="auto" playsinline style="display:none;"></audio>
+
   <main class="container">
     <header>
       <div class="logo-box">
@@ -268,16 +270,11 @@
         <h2>Tanıtım Videosu</h2>
         <video src="x.mp4" controls playsinline preload="metadata"></video>
       </div>
-      <div class="media-card">
-        <h2>Salon Ambiyans Müziği</h2>
-        <audio src="Muzik.mp3" controls preload="metadata"></audio>
-      </div>
     </section>
 
     <section>
       <div class="section-head">
         <h2>Hizmetler ve Fiyatlar</h2>
-        <p>Kaş/Bıyık: 300 TL • Kirpik: 1.000 TL • Diğer tüm işlemler: 2.000 TL</p>
       </div>
       <div class="services-grid" id="servicesGrid"></div>
     </section>
@@ -459,6 +456,23 @@
       window.open(url, "_blank", "noopener");
     }
 
+    function initAmbientMusic() {
+      const audio = document.getElementById("ambientAudio");
+      if (!audio) return;
+      audio.volume = 0.35;
+
+      const tryPlay = () => {
+        audio.play().then(() => {
+          document.removeEventListener("pointerdown", tryPlay);
+          document.removeEventListener("keydown", tryPlay);
+        }).catch(() => {});
+      };
+
+      tryPlay();
+      document.addEventListener("pointerdown", tryPlay, { passive: true });
+      document.addEventListener("keydown", tryPlay);
+    }
+
     document.getElementById("openCartBtn").addEventListener("click", () => {
       renderCartModal();
       document.getElementById("cartModal").classList.add("open");
@@ -477,6 +491,7 @@
 
     renderServices();
     renderCartSummary();
+    initAmbientMusic();
   </script>
 </body>
 </html>
