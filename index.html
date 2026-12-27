@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+salon_html = """<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nursel Güzellik Salonu | Akbez, Hassa — Hatay</title>
+  <title>Nursel Güzellik Salonu | Akbez, Hassa / Hatay</title>
   <style>
     :root {
       --bg: #11100e;
@@ -21,13 +21,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
+      padding-bottom: 80px;
     }
 
-    /* Üst Bilgi Bandı */
     .topbar {
       background: #0b0a09;
       color: var(--muted);
@@ -45,7 +45,6 @@
     }
     .topbar strong { color: var(--gold); }
 
-    /* Navigasyon */
     nav {
       position: sticky;
       top: 0;
@@ -90,37 +89,51 @@
     .nav-links a { text-decoration: none; color: var(--muted); }
     .nav-links a:hover { color: var(--gold); }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 28px 20px; }
 
-    /* Hero */
-    .hero {
+    header {
       background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.2), transparent 55%),
                   linear-gradient(145deg, #1b1812 0%, #12100d 100%);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 44px 34px;
+      padding: 36px 30px;
       box-shadow: var(--shadow);
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
+      grid-template-columns: 140px 1fr;
       gap: 28px;
       align-items: center;
       margin-bottom: 28px;
+    }
+    .logo-box {
+      width: 140px;
+      height: 140px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      background: #fff;
+      margin: 0 auto;
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .eyebrow {
       display: inline-block;
       background: var(--gold-soft);
       color: var(--gold);
       border: 1px solid var(--line);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
-    .hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.12; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 15.5px; max-width: 600px; margin-bottom: 24px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: clamp(26px, 3.5vw, 40px); line-height: 1.15; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -129,36 +142,33 @@
       text-decoration: none;
       border: none;
       border-radius: 12px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      transition: opacity 0.15s ease;
     }
+    .btn:hover { opacity: 0.92; }
     .btn-gold { background: var(--gold); color: #14120e; }
     .btn-wa { background: var(--wa); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,0.06); color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
 
-    .hero-card {
+    .media-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .media-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 22px;
-      display: grid;
-      gap: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
     }
-    .hero-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
-      padding-bottom: 10px;
-      font-size: 13.5px;
-    }
-    .hero-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .hero-row span { color: var(--muted); }
-    .hero-row strong { color: var(--gold); }
+    .media-card h3 { font-size: 15px; color: var(--gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+    video { width: 100%; border-radius: 12px; display: block; }
 
-    /* Güven / Avantajlar */
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -174,17 +184,10 @@
     .trust-card h3 { font-size: 15px; color: var(--gold); margin-bottom: 6px; }
     .trust-card p { font-size: 13.5px; color: var(--muted); }
 
-    /* Hizmetler */
     .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
       margin-bottom: 18px;
     }
     .section-head h2 { font-size: clamp(24px, 3vw, 34px); }
-    .section-head p { color: var(--muted); font-size: 14px; }
 
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
     .chip {
@@ -201,9 +204,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 18px;
-      margin-bottom: 40px;
     }
     .card {
       background: var(--surface);
@@ -231,40 +233,17 @@
       font-size: 14px;
       cursor: pointer;
     }
+    .card-btn:hover { opacity: 0.92; }
 
-    /* Randevu & İletişim */
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .contact-box h3 { font-size: 20px; color: var(--gold); margin-bottom: 10px; }
-    .contact-box p, .contact-box li { font-size: 14px; color: var(--muted); }
-    .contact-box ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
-    .form-grid { display: grid; gap: 12px; }
-    .field { display: grid; gap: 6px; }
-    .field label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    @media (max-width: 860px) {
-      .hero, .contact-box { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+      header { grid-template-columns: 1fr; text-align: center; }
+      .logo-box { margin: 0 auto; }
     }
   </style>
 </head>
 <body>
+  <audio id="ambientAudio" src="Muzik.mp3" loop preload="auto" playsinline style="display:none;"></audio>
+
   <div class="topbar">
     <div class="topbar-inner">
       <div><strong>NURSEL GÜZELLİK SALONU</strong> • Akbez, Hassa / Hatay</div>
@@ -280,104 +259,77 @@
       </a>
       <div class="nav-links">
         <a href="#hizmetler">Hizmetler</a>
-        <a href="#standartlar">Bakım Standartları</a>
-        <a href="#randevu">Randevu</a>
+        <a href="#galeri">Galeri</a>
       </div>
     </div>
   </nav>
 
   <main class="container" id="top">
-    <section class="hero">
+    <header>
+      <div class="logo-box">
+        <img src="file_00000000937c9210a5bf5853bcf1a39c.png" alt="Logo" />
+      </div>
       <div>
         <span class="eyebrow">Akbez / Hassa — Hatay</span>
-        <h1>Sade, Şık ve Güven Veren Güzellik Bakımı</h1>
-        <p>
-          Cilt bakımı, kaş-kirpik uygulamaları, lazer/epilasyon ve el-ayak bakımında hijyen, konfor ve doğal sonuç odaklı hizmetler. Uygun hizmeti seç, tek dokunuşla WhatsApp üzerinden randevu ve bilgi al.
+        <h1>Nursel Güzellik Salonu</h1>
+        <p class="subtitle">
+          Cilt bakımı, kaş-kirpik uygulamaları, kalıcı makyaj ve profesyonel bakım paketleri. Hizmetlerimizi incele, çalışmamıza göz at ve WhatsApp ile randevunu oluştur.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#hizmetler">Hizmetleri İncele</a>
-          <button class="btn btn-wa" type="button" id="heroWaBtn">WhatsApp Randevu</button>
-          <a class="btn btn-ghost" href="#randevu">Hızlı Form</a>
+          <button class="btn btn-gold" type="button" onclick="document.getElementById('hizmetler').scrollIntoView({behavior:'smooth'})">Hizmetleri İncele</button>
+          <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu</a>
+          <a class="btn btn-ghost" href="g.html">İşlem Galerisi</a>
         </div>
       </div>
-      <aside class="hero-card">
-        <div class="hero-row"><span>Konum</span><strong>Akbez, Hassa / Hatay</strong></div>
-        <div class="hero-row"><span>Randevu Sistemi</span><strong>WhatsApp Ön Kayıt</strong></div>
-        <div class="hero-row"><span>Hijyen İlkesi</span><strong>Tek Kullanımlık Sarf</strong></div>
-        <div class="hero-row"><span>Bilgilendirme</span><strong>Seans &amp; Paket Desteği</strong></div>
-      </aside>
+    </header>
+
+    <section class="media-strip">
+      <div class="media-card">
+        <h3>Salon Tanıtım Videosu</h3>
+        <video src="x.mp4" controls playsinline preload="metadata"></video>
+      </div>
     </section>
 
-    <section class="trust-grid" id="standartlar">
+    <section class="trust-grid">
       <div class="trust-card">
         <h3>Kişiye Özel Değerlendirme</h3>
-        <p>Cilt tipine ve hassasiyete göre uygulama öncesi kısa bilgilendirme ve doğru adım.</p>
+        <p>Cilt yapısına ve ihtiyacına en uygun uygulama öncesi profesyonel yaklaşım.</p>
       </div>
       <div class="trust-card">
         <h3>Yüksek Hijyen</h3>
-        <p>Her danışan için temiz çalışma alanı, steril ekipman ve tek kullanımlık sarf malzeme.</p>
+        <p>Steril ekipman, temiz çalışma alanı ve tek kullanımlık sarf malzeme standardı.</p>
       </div>
       <div class="trust-card">
         <h3>Sakin Atmosfer</h3>
-        <p>Bekletmeyen randevu planlaması ve rahatlatıcı siyah-altın salon deneyimi.</p>
+        <p>Ergonomik konfor ve rahatlatıcı siyah-altın salon deneyimi.</p>
       </div>
       <div class="trust-card">
-        <h3>Şeffaf İletişim</h3>
-        <p>Kampanya, seans süresi ve paket detayları randevu öncesi net şekilde paylaşılır.</p>
+        <h3>Şeffaf Bilgilendirme</h3>
+        <p>Seans süreleri ve bakım detayları hakkında tam kapsamlı ön bilgi.</p>
       </div>
     </section>
 
     <section id="hizmetler">
       <div class="section-head">
-        <div>
-          <h2>Hizmet Kataloğu</h2>
-          <p>Kategori seçerek uygulamaları inceleyebilir ve WhatsApp üzerinden randevu oluşturabilirsin.</p>
-        </div>
+        <h2>Uygulama & Bakım Katalogları</h2>
       </div>
 
       <div class="filters" id="categoryFilters"></div>
       <div class="grid" id="serviceGrid"></div>
     </section>
-
-    <section class="contact-box" id="randevu">
-      <div>
-        <h3>Randevu &amp; İletişim</h3>
-        <p>Akbez, Hassa / Hatay adresindeki salonumuz için gün ve saat talebini iletebilirsin.</p>
-        <ul>
-          <li>• <strong>Bölge:</strong> Akbez Mahallesi, Hassa / Hatay</li>
-          <li>• <strong>Onay:</strong> Müsaitlik durumuna göre WhatsApp üzerinden dönüş yapılır.</li>
-          <li>• <strong>Özel Günler:</strong> Nişan, düğün ve özel davet hazırlıkları için erken randevu önerilir.</li>
-        </ul>
-      </div>
-      <form class="form-grid" id="appointmentForm">
-        <div class="field">
-          <label for="clientName">Ad Soyad</label>
-          <input id="clientName" type="text" placeholder="Örn: Hatice Orucu" required />
-        </div>
-        <div class="field">
-          <label for="serviceSelect">Hizmet Seçimi</label>
-          <select id="serviceSelect"></select>
-        </div>
-        <div class="field">
-          <label for="preferredTime">Tercih Edilen Gün / Saat</label>
-          <input id="preferredTime" type="text" placeholder="Örn: Cumartesi 14:00" />
-        </div>
-        <button class="btn btn-wa" type="submit">WhatsApp ile Randevu Gönder</button>
-      </form>
-    </section>
   </main>
 
   <script>
     const WHATSAPP_PHONE = "905317652271";
-    const CATEGORIES = ["Tümü", "Cilt Bakımı", "Kaş & Kirpik", "Bölgesel Bakım", "El & Ayak"];
+    const CATEGORIES = ["Tümü", "Cilt Bakımı", "Kaş & Kirpik", "Kalıcı Makyaj", "El & Ayak"];
 
     const SERVICES = [
-      { id: "cilt-klasik", name: "Klasik & Nemlendirici Cilt Bakımı", category: "Cilt Bakımı", duration: "45–60 dk", desc: "Gözenek arındırma, yatıştırma ve nem dengesini destekleyen bakım." },
-      { id: "hydrafacial", name: "Derinlemesine Arındırma Bakımı", category: "Cilt Bakımı", duration: "60 dk", desc: "Mat ve yorgun ciltler için canlılık kazandıran çok adımlı protokol." },
-      { id: "kas-tasarim", name: "Kaş Tasarım & Laminasyon", category: "Kaş & Kirpik", duration: "30–45 dk", desc: "Yüz hattına uyumlu form, dolgun görünüm ve düzenli tarama." },
-      { id: "kirpik-lifting", name: "Kirpik Lifting", category: "Kaş & Kirpik", duration: "45 dk", desc: "Doğal kirpiklere kıvrım ve belirginlik kazandıran uygulama." },
-      { id: "epilasyon", name: "Bölgesel İstenmeyen Tüy Uygulaması", category: "Bölgesel Bakım", duration: "Seansa göre", desc: "Kişiye özel planlanan seans akışı ve uygulama sonrası yatıştırma." },
-      { id: "manikur-pedikur", name: "Medikal / Klasik Manikür & Pedikür", category: "El & Ayak", duration: "45–60 dk", desc: "Tırnak formu, kütikül bakımı ve nemlendirici masaj." }
+      { id: "cilt-klasik", name: "Klasik & Nemlendirici Cilt Bakımı", category: "Cilt Bakımı", duration: "50 dk", desc: "Gözenek arındırma, yatıştırma ve nem dengesini destekleyen bakım protokolü." },
+      { id: "hydrafacial", name: "Derinlemesine Arındırma Bakımı", category: "Cilt Bakımı", duration: "60 dk", desc: "Mat ve yorgun ciltler için tazeleyici, çok adımlı özel cilt bakımı." },
+      { id: "kas-tasarim", name: "Kaş Tasarım & Laminasyon", category: "Kaş & Kirpik", duration: "40 dk", desc: "Yüz hattına uyumlu form, dolgun görünüm ve düzenli tarama." },
+      { id: "kirpik-lifting", name: "Kirpik Lifting", category: "Kaş & Kirpik", duration: "45 dk", desc: "Doğal kirpiklere kıvrım, uzunluk ve belirginlik kazandıran uygulama." },
+      { id: "dudak-renk", name: "Kalıcı Dudak Renklendirme", category: "Kalıcı Makyaj", duration: "90 dk", desc: "Dudağa canlılık katan, doğal tonlarda uzun ömürlü renklendirme işlemi." },
+      { id: "manikur-pedikur", name: "Medikal / Klasik Manikür & Pedikür", category: "El & Ayak", duration: "50 dk", desc: "Tırnak formu, kütikül bakımı ve nemlendirici masaj uygulaması." }
     ];
 
     let activeCategory = "Tümü";
@@ -405,48 +357,42 @@
             <div class="cat">${s.category}</div>
             <div class="title">${s.name}</div>
             <p class="desc">${s.desc}</p>
-            <div class="meta">Süre: ${s.duration}</div>
+            <div class="meta">Uygulama Süresi: ${s.duration}</div>
           </div>
-          <button class="card-btn" type="button" onclick="bookService('${s.name.replace(/'/g, "\'")}')">Randevu &amp; Bilgi Al</button>
+          <button class="card-btn" type="button" onclick="bookService('${s.name.replace(/'/g, "\\'")}')">Randevu & Bilgi Al</button>
         </article>
       `).join("");
     }
 
-    function populateSelect() {
-      const sel = document.getElementById("serviceSelect");
-      sel.innerHTML = SERVICES.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
-    }
-
-    function openWa(text) {
-      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    }
-
     function bookService(name) {
-      openWa(`Merhaba Nursel Güzellik Salonu (Akbez, Hassa), "${name}" hizmeti için randevu ve bilgi almak istiyorum.`);
+      const msg = `Merhaba Nursel Güzellik Salonu (Akbez, Hassa), "${name}" uygulaması ve randevu hakkında bilgi almak istiyorum.`;
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
-    document.getElementById("heroWaBtn").addEventListener("click", () => {
-      openWa("Merhaba Nursel Güzellik Salonu (Akbez, Hassa), randevu ve hizmetler hakkında bilgi almak istiyorum.");
-    });
-
-    document.getElementById("appointmentForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = document.getElementById("clientName").value.trim();
-      const service = document.getElementById("serviceSelect").value;
-      const time = document.getElementById("preferredTime").value.trim();
-      const msg = [
-        "Merhaba Nursel Güzellik Salonu (Akbez, Hassa), randevu talebi:",
-        `Ad Soyad: ${name}`,
-        `Hizmet: ${service}`,
-        time ? `Tercih: ${time}` : ""
-      ].filter(Boolean).join("
-");
-      openWa(msg);
-    });
+    function initAmbientMusic() {
+      const audio = document.getElementById("ambientAudio");
+      if (!audio) return;
+      audio.volume = 0.35;
+      const tryPlay = () => {
+        audio.play().then(() => {
+          document.removeEventListener("pointerdown", tryPlay);
+          document.removeEventListener("keydown", tryPlay);
+        }).catch(() => {});
+      };
+      tryPlay();
+      document.addEventListener("pointerdown", tryPlay, { passive: true });
+      document.addEventListener("keydown", tryPlay);
+    }
 
     renderFilters();
     renderServices();
-    populateSelect();
+    initAmbientMusic();
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(salon_html)
+
+print("Nursel Güzellik Salonu index.html dosyası tekrar oluşturuldu.")
