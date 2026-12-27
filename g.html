@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri | Nursel Güzellik Salonu</title>
+  <style>
+    :root {
+      --bg: #fdf8f0;
+      --card: #ffffff;
+      --text: #2a1d14;
+      --muted: #6b5647;
+      --accent: #9a6528;
+      --accent-dark: #744918;
+      --wa: #1fa855;
+      --border: #eadbc6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 8px; }
+    p.sub { color: var(--muted); margin-bottom: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-back { background: var(--accent); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-body h3 { font-size: 15px; }
+    .price { color: var(--accent-dark); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>İşlem Galerisi</h1>
+      <p class="sub">Nursel Güzellik Salonu — Akbez Mh., Hassa / Hatay</p>
+      <div class="actions">
+        <a class="btn btn-back" href="index.html">Ana Sayfa</a>
+        <a class="btn btn-wa" href="https://wa.me/905317652271?text=Merhaba%2C%20galeriyi%20inceledim%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp Randevu</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <article class="card"><img src="1798347580937.jpg" alt="Lazer Epilasyon" /><div class="card-body"><h3>Lazer Epilasyon</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347583791.jpg" alt="İğneli Epilasyon" /><div class="card-body"><h3>İğneli Epilasyon</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347585810.jpg" alt="Kirpik Lifting" /><div class="card-body"><h3>Kirpik Lifting</h3><span class="price">1.000 TL</span></div></article>
+      <article class="card"><img src="1798347587829.jpg" alt="Protez Tırnak" /><div class="card-body"><h3>Protez Tırnak</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347589882.jpg" alt="Kalıcı Dudak Renklendirme" /><div class="card-body"><h3>Kalıcı Dudak Renklendirme</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347592068.jpg" alt="Analizli Cilt Bakımı" /><div class="card-body"><h3>Analizli Cilt Bakımı</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347594599.jpg" alt="Altın Oran Kaş Tasarımı" /><div class="card-body"><h3>Altın Oran Kaş Tasarımı</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347596761.jpg" alt="Brezilya Fönü" /><div class="card-body"><h3>Brezilya Fönü</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347598173.jpg" alt="Keratin Bakımı" /><div class="card-body"><h3>Keratin Bakımı</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347601184.jpg" alt="Saç Botoksu" /><div class="card-body"><h3>Saç Botoksu</h3><span class="price">2.000 TL</span></div></article>
+      <article class="card"><img src="1798347603206.jpg" alt="Kaş ve Bıyık" /><div class="card-body"><h3>Kaş ve Bıyık</h3><span class="price">300 TL</span></div></article>
+      <article class="card"><img src="1798347605137.jpg" alt="Bölgesel İncelme" /><div class="card-body"><h3>Bölgesel İncelme</h3><span class="price">2.000 TL</span></div></article>
+    </div>
+  </main>
+</body>
+</html>
